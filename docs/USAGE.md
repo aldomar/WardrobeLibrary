@@ -18,6 +18,8 @@ The app opens on **Closet**: a grid of photos of everything you've added, newest
    Photos are copied into the app at a smaller size; they don't appear in your Gallery. **Remove photo** takes it off.
 2. **Tag photo** (optional): a photo of the label inside the item, so you can check it later. Once it's set, a
    **Back of the tag** slot appears too: many tags print the materials on one side and the care on the other.
+   After each new tag photo, **Crop the tag** opens (see below). A tag photo you already have can be cropped with
+   **Crop tag photo**.
 3. **Name** is the only thing you must fill in, for example "Blue linen shirt".
 4. **Category**, **Brand**, **Size**: the size list changes with the category (letters, numbers, shoe sizes, or
    One size). If your size isn't there, choose **Custom…** and type it, for example 32×30.
@@ -33,10 +35,21 @@ The app opens on **Closet**: a grid of photos of everything you've added, newest
 8. **Notes**: anything else, for example "Gift from Mum" or "Needs a button".
 9. Tap **Save**. To leave without saving, tap the **X** (or go back); if you changed anything, the app asks first.
 
+## Cropping the tag
+After you take or choose a tag photo, **Crop the tag** opens on it. Only the part in the box is kept, and it's what
+**Read tag** reads, so the phone sees the letters bigger and isn't confused by the fabric around the tag.
+- **Drag the corners** of the box to fit the tag, or drag inside the box to move it. If dragging is hard, **tap two
+  opposite corners** of the tag instead (for example top left, then bottom right).
+- **Turn left** / **Turn right** until the text on the tag reads left to right. The phone can only read upright text.
+- **Done** keeps the part in the box. **Use whole photo** keeps all of it (turned, if you turned it).
+  **Cancel** (the X, or going back) keeps the tag photo you had before.
+- With TalkBack, the photo says where the box is ("Box around the middle, 49% of the photo"). Swipe up or down on
+  it for actions: move the box up, down, left or right, or make it bigger or smaller.
+
 ## Reading the tag
 Once an item has a tag photo, a **Read tag** button appears under the tag photos. It reads the words on the tag
 (both sides, if you added the back) and suggests the materials and care for you. It works on your phone, without
-the internet, and takes a few seconds; "Reading the tag…" shows meanwhile.
+the internet, and takes a few seconds (it reads each photo twice, in two ways); "Reading the tag…" shows meanwhile.
 
 Then **Found on the tag** opens, with a tick box beside each suggestion:
 - **Materials**, with their parts, for example "Lining: 100% polyester". Ticked ones **replace** the materials
@@ -53,6 +66,8 @@ so check the form first: reading isn't perfect.
 
 Tips for a good read:
 - Take the tag photo close up, flat and in focus, with good light and no glare. Smooth out wrinkles.
+- Crop the tag snugly and turn it upright: this helps more than anything else.
+- Stitched or woven letters and dotted print are hard for the phone to read; fill those in by hand for now.
 - English tags work best; the Spanish and French copies on the same tag are understood too.
 - If it can't find anything, try a sharper photo, or fill in materials and care by hand. The care symbols
   themselves (the pictures) aren't read yet: only the words.

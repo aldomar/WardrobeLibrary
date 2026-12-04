@@ -1,0 +1,9 @@
+cardigan-front 90 500 1437 775 938 0
+cardigan-back 90 551 1336 792 900 0
+shirt 90 450 1110 663 1270 270
+pants-front 90 562 1312 738 1675 0
+pants-back 180 825 275 2225 900 270
+sweater-front 90 525 725 1188 2050 0
+sweater-back 90 525 900 875 1600 0
+leather-jacket-front 90 250 1400 1100 750 0
+leather-jacket-back 90 412 1337 1100 688 0

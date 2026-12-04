@@ -15,7 +15,7 @@ Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean 
       jewelry, bags, hair accessories…), colors, materials, care symbols from a **manual picker**, notes.
       Grid and detail screens, search and filters. Room + photos in app-private storage.
       Care symbols drawn as vector icons with spoken labels.
-- [ ] **2. Read the tag text**: on-device OCR of the tag photo, then pure-Kotlin parsing of fiber content
+- [x] **2. Read the tag text**: on-device OCR of the tag photo, then pure-Kotlin parsing of fiber content
       ("60% cotton, 40% polyester") and care words ("machine wash cold") into suggested fields to confirm.
 - [ ] **2b. Backup and restore** (owner, 2026-12-04, after the closet was lost once): save the closet (database and
       photos) to one file in a folder the user picks, and restore it, on the phone, no internet. Needed before

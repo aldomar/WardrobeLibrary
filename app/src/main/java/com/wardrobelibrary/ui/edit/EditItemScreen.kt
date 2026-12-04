@@ -116,7 +116,13 @@ fun EditItemScreen(viewModel: EditItemViewModel, photoFile: (String) -> File, on
             pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         },
         remove = viewModel::removePhoto,
+        crop = viewModel::cropSaved,
     )
+
+    // The Crop the tag screen, saved too: Android may close the app while it's open (the user switched away).
+    var savedCrop by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    LaunchedEffect(Unit) { savedCrop?.let { CropRequest.fromList(it) }?.let(viewModel::restoreCrop) }
+    LaunchedEffect(viewModel.crop) { savedCrop = viewModel.crop?.toList() }
 
     val leave: () -> Unit = {
         if (viewModel.hasChanges) askDiscard = true else onClose()
@@ -178,6 +184,16 @@ fun EditItemScreen(viewModel: EditItemViewModel, photoFile: (String) -> File, on
         )
     }
 
+    viewModel.crop?.let { request ->
+        CropTagScreen(
+            source = viewModel.cropFile(request),
+            what = request.target.what,
+            loadPreview = viewModel::cropPreview,
+            onDone = viewModel::finishCrop,
+            onCancel = viewModel::cancelCrop,
+        )
+    }
+
     viewModel.tagChoices?.let { choices ->
         TagChoicesSheet(
             choices = choices,
@@ -208,6 +224,7 @@ private class PhotoActions(
     val take: (PhotoTarget) -> Unit,
     val choose: (PhotoTarget) -> Unit,
     val remove: (PhotoTarget) -> Unit,
+    val crop: (PhotoTarget) -> Unit,
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -378,6 +395,9 @@ private fun PhotoSlot(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { actions.take(target) }, enabled = enabled) { Text("Take $what") }
             OutlinedButton(onClick = { actions.choose(target) }, enabled = enabled) { Text("Choose $what") }
+            if (file != null && target.isTag) {
+                OutlinedButton(onClick = { actions.crop(target) }, enabled = enabled) { Text("Crop $what") }
+            }
             if (file != null) {
                 TextButton(onClick = { actions.remove(target) }, enabled = enabled) { Text("Remove $what") }
             }
