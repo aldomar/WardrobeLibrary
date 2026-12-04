@@ -11,9 +11,9 @@ _Rewritten at the end of every session (`/wrapup`)._
   reinstalled, restored, everything back. Phase 2 (read the tag) finished before it (#6, #8, #9, #10).
 - Half done: nothing.
 - Next step: **Phase 3, read the care symbols** (`PLAN.md`), worked as handoff packages. First package (a):
-  dataset and license choice, in a Claude desktop chat. Its `BRIEF.md` is written with `/handoff` (see below).
-- Handoff package: none yet; package (a) is made next with `/handoff` (it updates this line).
-- Owner first: nothing needed. Optional: run `tools/ocr-eval/eval.sh` on the PC (about 400 Tesseract readings,
+  dataset, license and training framework, in a Claude desktop chat. When `RESULT.md` is back, bring it here.
+- Handoff package: `docs/handoff/2026-12-04-phase3-dataset/` (open: `BRIEF.md` written, waiting for `RESULT.md`).
+- Owner first: open a Claude desktop chat on the repo and paste the line from the handoff. Optional: run `tools/ocr-eval/eval.sh` on the PC (about 400 Tesseract readings,
   takes a while) to check the kit end to end; then delete the old copy in `testdata-local/ocr-eval/`.
 - Later, for hard tags (stitched, woven, dotted): try the bigger "best" language files on the PC first with the kit,
   or PaddleOCR behind `TagReader`; Phase 3 reads the care symbols from the picture anyway.
