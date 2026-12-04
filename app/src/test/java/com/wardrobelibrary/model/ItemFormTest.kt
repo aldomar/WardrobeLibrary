@@ -65,11 +65,16 @@ class ItemFormTest {
             colors = listOf("Blue", "White"),
             brand = "Acme",
             size = "M",
-            materials = listOf(MaterialPart("linen", 55.0), MaterialPart("cotton", 45.0), MaterialPart("silk", null)),
+            materials = listOf(
+                MaterialPart("linen", 55.0, "Shell"),
+                MaterialPart("cotton", 45.0, "Shell"),
+                MaterialPart("silk", null),
+            ),
             careSymbols = listOf(CareSymbol.WASH_30, CareSymbol.DO_NOT_BLEACH),
             notes = "Gift",
             photoFile = "a.jpg",
             tagPhotoFile = "b.jpg",
+            tagPhotoBackFile = "c.jpg",
             createdAt = 100,
             updatedAt = 200,
         )
@@ -92,6 +97,24 @@ class ItemFormTest {
         assertEquals("Levi", item.brand)
         assertEquals(Category.BOTTOMS, item.category)
         assertEquals(listOf(CareSymbol.WASH_40, CareSymbol.DO_NOT_IRON), item.careSymbols)
+    }
+
+    @Test
+    fun partIsTrimmedAndBlankMeansWholeItem() {
+        val form = ItemForm(
+            name = "Coat",
+            materials = listOf(MaterialRow("wool", "100", "  Hood   lining "), MaterialRow("cotton", "", "  ")),
+        )
+        assertEquals(
+            listOf(MaterialPart("wool", 100.0, "Hood lining"), MaterialPart("cotton", null, null)),
+            form.materialParts(),
+        )
+    }
+
+    @Test
+    fun photoFilesListsAllThree() {
+        assertEquals(setOf("a.jpg", "c.jpg"), ItemForm(photoFile = "a.jpg", tagPhotoBackFile = "c.jpg").photoFiles())
+        assertEquals(emptySet<String>(), ItemForm().photoFiles())
     }
 
     @Test

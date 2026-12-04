@@ -76,9 +76,9 @@ Reading the care **symbols** (pictures) is phase 3. Brand and size from the tag,
 3. **Read tag**: OCR library, `TagReader`, the button and sheet, docs (`README.md`, `docs/USAGE.md`,
    `docs/STATUS.md`, license in `docs/DECISIONS.md`). The owner syncs, builds and tries it on real tags.
 
-## Owner, when convenient
-Type out 5–10 real tags from your closet (just the text, line by line, other languages included). Not needed for
-PR 1; wanted before PR 2 is finished, so the parser is tuned to tags you actually own.
+## Real tags (done 2026-12-04)
+The owner typed out five real tags and sent photos: `app/src/test/resources/tags/` (texts and right answers);
+photos in `testdata-local/tag-photos/` (git-ignored, for trying OCR in PR 3).
 
 ## Owner's answer: Tesseract to start (2026-12-04)
 1. **OCR library**. Google's ML Kit terms say it sends usage metrics (device model, app name, timings,

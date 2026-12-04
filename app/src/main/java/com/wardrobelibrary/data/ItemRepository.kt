@@ -36,11 +36,7 @@ class ItemRepository(
         } else {
             val old = dao.getById(item.id)
             dao.update(item.copy(createdAt = old?.createdAt ?: time, updatedAt = time).toEntity())
-            if (old != null) {
-                deletePhotos(
-                    listOf(old.photoFile, old.tagPhotoFile) - setOf(item.photoFile, item.tagPhotoFile),
-                )
-            }
+            if (old != null) deletePhotos(old.toItem().photoFiles() - item.photoFiles())
             item.id
         }
     }
@@ -49,11 +45,11 @@ class ItemRepository(
     suspend fun delete(id: Long) {
         val old = dao.getById(id) ?: return
         dao.deleteById(id)
-        deletePhotos(listOf(old.photoFile, old.tagPhotoFile))
+        deletePhotos(old.toItem().photoFiles())
     }
 
-    private suspend fun deletePhotos(names: List<String?>) = withContext(Dispatchers.IO) {
-        names.filterNotNull()
+    private suspend fun deletePhotos(names: Set<String>) = withContext(Dispatchers.IO) {
+        names
             // Only plain file names inside photosDir, never a path that could point elsewhere.
             .filter { it.isNotEmpty() && File(it).name == it }
             .forEach { File(photosDir, it).delete() }
@@ -72,6 +68,7 @@ internal fun Item.toEntity() = ItemEntity(
     notes = notes,
     photoFile = photoFile,
     tagPhotoFile = tagPhotoFile,
+    tagPhotoBackFile = tagPhotoBackFile,
     createdAt = createdAt,
     updatedAt = updatedAt,
 )
@@ -92,6 +89,7 @@ internal fun ItemEntity.toItem() = Item(
     notes = notes,
     photoFile = photoFile,
     tagPhotoFile = tagPhotoFile,
+    tagPhotoBackFile = tagPhotoBackFile,
     createdAt = createdAt,
     updatedAt = updatedAt,
 )

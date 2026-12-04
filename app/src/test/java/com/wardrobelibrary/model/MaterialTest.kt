@@ -71,6 +71,34 @@ class MaterialTest {
         assertEquals("60% cotton", MaterialPart("cotton", 60.0).display())
         assertEquals("2.5% elastane", MaterialPart("elastane", 2.5).display())
         assertEquals("silk", MaterialPart("silk", null).display())
+        assertEquals("Lining: 100% cotton", MaterialPart("cotton", 100.0, "Lining").display())
+        assertEquals("Trim: leather", MaterialPart("leather", null, "Trim").display())
+    }
+
+    @Test
+    fun eachPartIsCheckedOnItsOwn() {
+        val coat = listOf(
+            MaterialPart("wool", 80.0, "Shell"),
+            MaterialPart("polyamide", 20.0, "Shell"),
+            MaterialPart("viscose", 100.0, "Lining"),
+        )
+        assertEquals(emptyList<String>(), MaterialCheck.warnings(coat))
+        assertEquals(
+            listOf("Lining adds up to 90%, not 100%."),
+            MaterialCheck.warnings(coat.dropLast(1) + MaterialPart("viscose", 90.0, "Lining")),
+        )
+    }
+
+    @Test
+    fun warningWordingWithAndWithoutParts() {
+        assertEquals(
+            listOf("These add up to 90%, not 100%."),
+            MaterialCheck.warnings(listOf(MaterialPart("cotton", 60.0), MaterialPart("polyester", 30.0))),
+        )
+        assertEquals(
+            listOf("Fibers without a part add up to 50%, not 100%."),
+            MaterialCheck.warnings(listOf(MaterialPart("cotton", 50.0), MaterialPart("silk", 100.0, "Lining"))),
+        )
     }
 
     @Test

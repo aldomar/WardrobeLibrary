@@ -59,9 +59,9 @@ import com.wardrobelibrary.model.Category
 import com.wardrobelibrary.model.ColorPalette
 import com.wardrobelibrary.model.ItemForm
 import com.wardrobelibrary.model.MaterialCheck
+import com.wardrobelibrary.model.MaterialParts
 import com.wardrobelibrary.model.MaterialRow
 import com.wardrobelibrary.model.SizeOptions
-import com.wardrobelibrary.model.formatPercent
 import com.wardrobelibrary.ui.care.CareSymbolList
 import com.wardrobelibrary.ui.care.CareSymbolPicker
 import com.wardrobelibrary.ui.common.AppIcon
@@ -231,6 +231,17 @@ private fun FormFields(
             enabled = !viewModel.busy,
             actions = photoActions,
         )
+        // Many tags print materials on one side and care on the other. Offered once the front is set.
+        if (form.tagPhotoFile != null || form.tagPhotoBackFile != null) {
+            PhotoSlot(
+                title = "Back of the tag (optional)",
+                target = PhotoTarget.TAG_BACK,
+                file = form.tagPhotoBackFile?.let(photoFile),
+                description = "Photo of the back of the tag of $displayName",
+                enabled = !viewModel.busy,
+                actions = photoActions,
+            )
+        }
 
         SectionTitle("Details")
         val nameError = form.nameError.takeIf { showErrors }
@@ -302,7 +313,7 @@ private fun SectionTitle(text: String) {
     }
 }
 
-/** The item photo or tag photo, with its buttons. Button words name the tag where it's the tag, for TalkBack. */
+/** The item photo or a tag photo, with its buttons. Button words name which photo, for TalkBack. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PhotoSlot(
@@ -313,7 +324,7 @@ private fun PhotoSlot(
     enabled: Boolean,
     actions: PhotoActions,
 ) {
-    val what = if (target == PhotoTarget.TAG) "tag photo" else "photo"
+    val what = target.what
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         ItemPhoto(
@@ -435,7 +446,10 @@ private fun ColorChooser(form: ItemForm, update: ((ItemForm) -> ItemForm) -> Uni
     }
 }
 
-/** One row per fiber (name and percent). A total other than 100% is a note, not an error. */
+/**
+ * One row per fiber: its part (shell, lining…), name and percent. Each part's total other than 100% is a note,
+ * not an error.
+ */
 @Composable
 private fun MaterialsEditor(form: ItemForm, showErrors: Boolean, update: ((ItemForm) -> ItemForm) -> Unit) {
     fun replace(index: Int, row: MaterialRow) =
@@ -444,7 +458,8 @@ private fun MaterialsEditor(form: ItemForm, showErrors: Boolean, update: ((ItemF
     form.materials.forEachIndexed { index, row ->
         val error = form.rowError(row).takeIf { showErrors }
         val number = index + 1
-        Column {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            PartField(number, row.part) { replace(index, row.copy(part = it)) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = row.fiber,
@@ -478,11 +493,56 @@ private fun MaterialsEditor(form: ItemForm, showErrors: Boolean, update: ((ItemF
         Text("Add material")
     }
     val parts = form.materialParts()
-    if (MaterialCheck.shouldWarn(parts)) {
-        val total = formatPercent(MaterialCheck.totalPercent(parts) ?: 0.0)
+    MaterialCheck.warnings(parts).forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+    if (MaterialCheck.shouldWarn(parts) && parts.all { it.part == null }) {
         Text(
-            "These add up to $total%, not 100%. That's fine if the tag lists lining or trim separately.",
+            "If the tag lists shell and lining separately, choose a part for each fiber.",
             style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+/**
+ * The part a fiber belongs to: a dropdown of common parts, "Whole item" (none), or "Custom…" for anything
+ * else. Saved as text, like sizes.
+ */
+@Composable
+private fun PartField(number: Int, part: String, onChange: (String) -> Unit) {
+    val options = MaterialParts.common
+    var customChosen by rememberSaveable { mutableStateOf(false) }
+    val custom = customChosen || (part.isNotBlank() && part !in options)
+    val value = when {
+        custom -> "Custom"
+        part.isBlank() -> "Whole item"
+        else -> part
+    }
+    ChoiceButton(
+        label = "Fiber $number part",
+        value = value,
+        choices = listOf("Whole item") + options + "Custom…",
+        onChoose = { i ->
+            when (i) {
+                0 -> {
+                    customChosen = false
+                    onChange("")
+                }
+                options.size + 1 -> customChosen = true
+                else -> {
+                    customChosen = false
+                    onChange(options[i - 1])
+                }
+            }
+        },
+    )
+    if (custom) {
+        OutlinedTextField(
+            value = part,
+            onValueChange = onChange,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Fiber $number custom part") },
+            supportingText = { Text("For example Sleeves, or Hood lining") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         )
     }
 }
