@@ -5,16 +5,18 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase2-parser` (Phase 2, PR 2 of 3), PR #8 open, waiting for the owner's review. Plan: `docs/plans/phase2-tag-text.md`.
-- Done: Phase 2 PR 1 (#6) and the website (#7) are merged; site live at https://aldomar.github.io/WardrobeLibrary/.
-- Done on this branch: `model/TagTextParser` (+ `TagVocabulary`, `CarePhrases`) and `TagTextParserTest`
-  (24 tests: the five real tags, OCR slips, parts, languages, care phrases). All pass when compiled outside Gradle;
-  how it reads a tag is in `docs/DECISIONS.md` (2026-12-04, parser).
-- Half done: nothing. `testDebugUnitTest` passes (Gradle, 2026-12-04).
-- Next step after this PR: PR 3, Read tag (Tesseract, `TagReader`, button and sheet, docs). Tag photos for it are in
-  `testdata-local/tag-photos/` (git-ignored, this PC only).
+- Branch: `feature/phase2-parser` (Phase 2, PR 2 of 3), **PR #8 open**, waiting for the owner's review.
+  Plan: `docs/plans/phase2-tag-text.md`.
+- Done: Phase 2 PR 1 (#6) and the website (#7) merged. PR 2 (#8): `model/TagTextParser` (+ `TagVocabulary`,
+  `CarePhrases`) and `TagTextParserTest` (24 tests, five real tags); `testDebugUnitTest` passes. How it reads a tag:
+  `docs/DECISIONS.md` (2026-12-04, parser). Fibers spandex/elastane/Lycra are saved as "spandex" (owner).
+- Half done: nothing.
+- Next step: after #8 is merged, branch `feature/phase2-read-tag` from `main` for PR 3 (plan, "PR plan" 3): add
+  `tesseract4android` (Gradle change: owner syncs), `TagReader` interface, Read tag button and "Found on the tag"
+  sheet (show the `checkPercents` warning), docs (`README.md`, `docs/USAGE.md`, license in `docs/DECISIONS.md`).
+  Tag photos for trying it are in `testdata-local/tag-photos/` (git-ignored, this PC only).
 - Handoff package: none.
-- Owner first: nothing. Later: screenshots from a few sample items for the website's home page. Sample item photos:
+- Owner first: review and merge PR #8. Later: screenshots from a few sample items for the website's home page. Sample item photos:
   Pexels (free license, no attribution needed); crop out brands and logos (the "unicef" box, the shoe insole).
   Links (move to `docs/DECISIONS.md` when the screenshots go on the site): pexels.com/photo/19878531 (oak wardrobe),
   /18984601 (dress in wardrobe), /6034060 (wardrobe with bag), /11689092 (floral dress in cabinet),
@@ -22,14 +24,15 @@ _Rewritten at the end of every session (`/wrapup`)._
 - Nice to have later: the hand-wash care icon looks mitten-like and `steam_no` is busy; redraw if they bother you.
 - Running Gradle from the VS Code terminal needs Android Studio's Java first:
   `$env:JAVA_HOME = "D:\Android\Android Studio\jbr"` (the Kotlin extension's bundled Java has no `jlink`).
-  `testDebugUnitTest` takes ~10 minutes there, so run it in the background. If KSP fails with "failed to make
+  `testDebugUnitTest` takes ~10 minutes there, so run it in the background. For quick checks of pure-Kotlin code,
+  the Kotlin compiler and JUnit jars in the Gradle cache run from a scratch folder in seconds (DECISIONS, parser). If KSP fails with "failed to make
   parent directories" (after a crash), run `gradlew --stop` and delete `app/build/generated/ksp` and `app/build/kspCaches`.
 
 ## Now
 - Phase 0 done: empty Compose app runs on the phone (package `com.wardrobelibrary`).
 - Phase 1 plan agreed: `docs/plans/phase1-catalog.md`. PR 1 (dependencies) and PR 2 (data + care symbols) merged.
 - Phase 1 (catalog) done: PR 3 (screens) merged.
-- Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. Next: PR 2.
+- Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. PR 2 (parser, #8) open. Next: PR 3 (Read tag).
 - Website (GitHub Pages) live. Phase 2b (backup and restore) added to the roadmap.
 
 ## Open branches and PRs
