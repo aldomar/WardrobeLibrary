@@ -17,11 +17,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,7 +51,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -174,6 +178,16 @@ fun EditItemScreen(viewModel: EditItemViewModel, photoFile: (String) -> File, on
         )
     }
 
+    viewModel.tagChoices?.let { choices ->
+        TagChoicesSheet(
+            choices = choices,
+            form = form,
+            onChange = viewModel::changeTagChoices,
+            onUse = viewModel::useTagChoices,
+            onClose = viewModel::closeTagChoices,
+        )
+    }
+
     if (askDiscard) {
         AlertDialog(
             onDismissRequest = { askDiscard = false },
@@ -242,6 +256,9 @@ private fun FormFields(
                 actions = photoActions,
             )
         }
+        if (form.tagPhotoFile != null || form.tagPhotoBackFile != null) {
+            ReadTag(reading = viewModel.readingTag, enabled = !viewModel.busy, onRead = viewModel::readTag)
+        }
 
         SectionTitle("Details")
         val nameError = form.nameError.takeIf { showErrors }
@@ -302,6 +319,31 @@ private fun FormFields(
             enabled = !viewModel.busy,
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Save") }
+    }
+}
+
+/**
+ * Read tag: reads the tag photos on the phone and offers what it finds. While it runs, "Reading the tag…" shows
+ * and TalkBack says it (a live region).
+ */
+@Composable
+private fun ReadTag(reading: Boolean, enabled: Boolean, onRead: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = onRead, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text("Read tag") }
+        Text(
+            "Fills in materials and care from the tag photos. You can check everything before it's used.",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (reading) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            ) {
+                CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp)
+                Text("Reading the tag…", style = MaterialTheme.typography.bodyLarge)
+            }
+        }
     }
 }
 

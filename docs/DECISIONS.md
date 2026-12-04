@@ -141,6 +141,24 @@ save-to-a-file and restore come right after Phase 2, before friends and family t
 - Quick checks while writing it: the Kotlin compiler and JUnit jars already in the Gradle cache, run from a scratch
   folder (seconds, no Gradle build). The real check is still `testDebugUnitTest`.
 
+## 2026-12-04: Read tag (Phase 2, PR 3): OCR library and language files
+- **Tesseract4Android 4.9.0** (`cz.adaptech.tesseract4android:tesseract4android`), Apache License 2.0
+  (Adaptech s.r.o., Robert Pösel). Bundles Tesseract 5.5.1 (Apache 2.0), Leptonica (BSD 2-clause), libjpeg
+  (IJG license) and libpng (libpng license), all free and open source. Declares no permissions.
+- It's published only on **JitPack** (free), so `settings.gradle.kts` adds JitPack **for this one library's group
+  only**: nothing else can be fetched from there.
+- **Language files: `tessdata_fast`** English, Spanish, French (owner, 2026-12-04: "fast" to start), from
+  github.com/tesseract-ocr/tessdata_fast, Apache License 2.0 (Google). About 7.5 MB in `app/src/main/assets/tessdata`,
+  committed. On first use they're copied to the app's private folder (`filesDir/tesseract-fast-1`), because
+  Tesseract reads files from disk. If accuracy disappoints, try `tessdata_best` (bigger, slower) or PaddleOCR,
+  behind the same `TagReader`.
+- Settings: automatic layout (`PSM_AUTO`, a tag is rarely one tidy text block) and a gray copy of the photo.
+  Reads the saved 1600 px photo.
+- **The sheet's "Add to notes"** offers the parser's leftover English lines ("Turn inside out"), unticked; the whole
+  text read is shown under "Show the text read from the tag" and can be selected and copied. This replaces the
+  plan's single "Copy to notes" choice, which would have pasted the Spanish and French copies too.
+- `NoInternetPermissionTest` (on the phone) checks the installed app doesn't ask for the internet.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the

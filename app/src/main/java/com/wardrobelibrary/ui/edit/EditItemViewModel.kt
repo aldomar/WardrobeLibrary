@@ -10,9 +10,14 @@ import com.wardrobelibrary.data.ItemRepository
 import com.wardrobelibrary.model.CareSymbol
 import com.wardrobelibrary.model.Item
 import com.wardrobelibrary.model.ItemForm
+import com.wardrobelibrary.model.TagChoices
+import com.wardrobelibrary.model.TagTextParser
+import com.wardrobelibrary.ocr.TagReader
 import com.wardrobelibrary.photo.PhotoStore
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Which of the item's photos a camera or picker result is for. [what] names it on the buttons ("Take tag photo"),
@@ -42,11 +47,15 @@ enum class PhotoTarget(val what: String) {
  * Photos are imported into the photos folder as soon as they are taken or chosen. Ones the user doesn't end up
  * keeping (replaced, removed, or the edit is cancelled) are deleted here; the item's earlier photos are deleted
  * by the repository only once the change is saved.
+ *
+ * [newTagReader] makes an OCR reader for Read tag. It is called only when the user taps the button, off the main
+ * thread, and the reader is closed as soon as it's done (light on the phone).
  */
 class EditItemViewModel(
     private val repository: ItemRepository,
     private val photos: PhotoStore,
     private val id: Long,
+    private val newTagReader: () -> TagReader,
 ) : ViewModel() {
     var form by mutableStateOf(ItemForm())
         private set
@@ -72,6 +81,14 @@ class EditItemViewModel(
         private set
 
     var saved by mutableStateOf(false)
+        private set
+
+    /** Read tag is running (also sets [busy]): the screen shows "Reading the tag…". */
+    var readingTag by mutableStateOf(false)
+        private set
+
+    /** What Read tag found, while the "Found on the tag" sheet is open; null otherwise. */
+    var tagChoices by mutableStateOf<TagChoices?>(null)
         private set
 
     private var initial = ItemForm()
@@ -140,6 +157,45 @@ class EditItemViewModel(
         if (old != null && old != name && imported.remove(old)) {
             viewModelScope.launch { photos.delete(old) }
         }
+    }
+
+    /** Reads both tag photos (front, then back), joins their text and opens the "Found on the tag" sheet. */
+    fun readTag() {
+        val files = listOfNotNull(form.tagPhotoFile, form.tagPhotoBackFile).map(photos::file)
+        if (files.isEmpty() || busy) return
+        busy = true
+        readingTag = true
+        viewModelScope.launch {
+            try {
+                val lines = withContext(Dispatchers.Default) {
+                    newTagReader().use { reader -> files.flatMap(reader::read) }
+                }
+                tagChoices = TagChoices(TagTextParser.parse(lines), lines)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                message = "Couldn't read the tag. Try again, or fill in materials and care by hand."
+            } finally {
+                readingTag = false
+                busy = false
+            }
+        }
+    }
+
+    fun changeTagChoices(change: (TagChoices) -> TagChoices) {
+        tagChoices = tagChoices?.let(change)
+    }
+
+    /** "Use these": fills the form with the ticked suggestions. Nothing is saved until Save. */
+    fun useTagChoices() {
+        val choices = tagChoices ?: return
+        form = choices.applyTo(form)
+        tagChoices = null
+        message = "Filled in from the tag. Check them, then tap Save."
+    }
+
+    fun closeTagChoices() {
+        tagChoices = null
     }
 
     fun save() {

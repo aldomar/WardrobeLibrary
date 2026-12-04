@@ -33,6 +33,30 @@ The app opens on **Closet**: a grid of photos of everything you've added, newest
 8. **Notes**: anything else, for example "Gift from Mum" or "Needs a button".
 9. Tap **Save**. To leave without saving, tap the **X** (or go back); if you changed anything, the app asks first.
 
+## Reading the tag
+Once an item has a tag photo, a **Read tag** button appears under the tag photos. It reads the words on the tag
+(both sides, if you added the back) and suggests the materials and care for you. It works on your phone, without
+the internet, and takes a few seconds; "Reading the tag…" shows meanwhile.
+
+Then **Found on the tag** opens, with a tick box beside each suggestion:
+- **Materials**, with their parts, for example "Lining: 100% polyester". Ticked ones **replace** the materials
+  already in the form (it tells you if there are some). If the tag prints its percents in a separate column, the
+  app says so: check that each percent goes with the right fiber.
+- **Care**, each with its symbol and words. Ticked ones are added to the form's care symbols; one of the same kind
+  (for example another wash temperature) replaces the one you had.
+- **Add to notes**: other instructions found on the tag, such as "Turn inside out". Not ticked unless you tick them.
+- **Show the text read from the tag**: everything the phone read, so you can see what it saw. You can select and
+  copy part of it.
+
+Tap **Use these** to fill in the form, or **Cancel** to leave it as it was. Nothing is saved until you tap **Save**,
+so check the form first: reading isn't perfect.
+
+Tips for a good read:
+- Take the tag photo close up, flat and in focus, with good light and no glare. Smooth out wrinkles.
+- English tags work best; the Spanish and French copies on the same tag are understood too.
+- If it can't find anything, try a sharper photo, or fill in materials and care by hand. The care symbols
+  themselves (the pictures) aren't read yet: only the words.
+
 ## An item's page
 Shows the big photo, details, materials (with their parts), the care instructions in words, both sides of the tag
 and your notes.
@@ -46,6 +70,6 @@ and your notes.
 - Works with large text (up to 200%) and in dark theme. Choices are shown with check marks, not only with color.
 
 ## Your data
-- No account, no internet, no ads, no tracking. Nothing is sent anywhere.
+- No account, no internet, no ads, no tracking. Nothing is sent anywhere. Reading the tag happens on your phone too.
 - Your closet is **not** copied to Google Drive backup. If you uninstall the app, your closet is deleted with it.
 - When setting up a new phone, a direct phone-to-phone transfer can copy the app's data across.

@@ -13,14 +13,19 @@ Phase 1, the catalog:
 - A **care symbol picker** where every symbol is shown with its meaning in words.
 - An **item page** with the care instructions written out, and delete (which also removes the photos).
 
+Phase 2, reading the tag:
+- **Read tag** reads the text on the tag photos, on the phone, with the open-source Tesseract OCR, and suggests
+  the materials (with their parts) and care instructions it finds. You tick what to use; nothing is saved until
+  you tap Save. English tags, with their usual Spanish and French copies.
+
 How to use it: `docs/USAGE.md`, also on the website: https://aldomar.github.io/WardrobeLibrary/ (guide,
 privacy, and later the download). Built to work with TalkBack and large text.
 
-In progress: reading the tag's text automatically, on the phone, with the open-source Tesseract OCR (Phase 2).
-Then recognising care symbols with the camera (Phase 3).
+Next: backup and restore to a file (Phase 2b), then recognising care symbols in the tag photo (Phase 3).
 See `PLAN.md` for the roadmap and `docs/STATUS.md` for where work stands.
 
 ## Built with
 Kotlin and Jetpack Compose, with free, open-source libraries: Room (the on-phone database), Navigation Compose,
-Coil (photo thumbnails) and kotlinx-serialization, plus a few Material icons. Licenses are listed in
+Coil (photo thumbnails), kotlinx-serialization and Tesseract4Android (reading tag text, with Tesseract's
+"fast" English, Spanish and French language files), plus a few Material icons. Licenses are listed in
 `docs/DECISIONS.md`.
