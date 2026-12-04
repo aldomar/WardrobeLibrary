@@ -71,6 +71,14 @@ project commands. Moved so `/pickup`, `/wrapup` and `/handoff` work and are kept
   deleted photos, and refuses names that point outside that folder.
 - Database file `wardrobe.db`, schema version 1, exported to `app/schemas/`.
 
+## 2026-12-04: Build setup on the owner's PC
+- Gradle runs on Android Studio's Java (`D:\Android\Android Studio\jbr`). The Java bundled with the VS Code Kotlin
+  extension has no `jlink`, which Android builds need. In the VS Code terminal, set `JAVA_HOME` to it first.
+- AVG Antivirus's Web Shield re-signs HTTPS traffic with its own root certificate, which Java doesn't trust, so new
+  downloads from Google's and Maven's servers failed. Fixed on the PC, outside the repo (not in git).
+- The "sun.misc.Unsafe" warning when running instrumented tests comes from Google's protobuf inside the test runner
+  on Java 25. Harmless; nothing to fix here.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the
