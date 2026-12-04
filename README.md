@@ -17,6 +17,8 @@ Phase 2, reading the tag:
 - **Read tag** reads the text on the tag photos, on the phone, with the open-source Tesseract OCR, and suggests
   the materials (with their parts) and care instructions it finds. You tick what to use; nothing is saved until
   you tap Save. English tags, with their usual Spanish and French copies.
+- **Crop the tag**: after each tag photo, a box to drag (or two corners to tap) around the tag, and buttons to
+  turn it upright. Only the tag is kept, so Read tag sees bigger letters and no fabric around them.
 
 How to use it: `docs/USAGE.md`, also on the website: https://aldomar.github.io/WardrobeLibrary/ (guide,
 privacy, and later the download). Built to work with TalkBack and large text.

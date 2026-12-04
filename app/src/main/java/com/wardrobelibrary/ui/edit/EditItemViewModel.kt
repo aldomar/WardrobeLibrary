@@ -1,5 +1,6 @@
 package com.wardrobelibrary.ui.edit
 
+import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,11 +14,13 @@ import com.wardrobelibrary.model.ItemForm
 import com.wardrobelibrary.model.TagChoices
 import com.wardrobelibrary.model.TagTextParser
 import com.wardrobelibrary.ocr.TagReader
+import com.wardrobelibrary.photo.CropBox
 import com.wardrobelibrary.photo.PhotoStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 /**
  * Which of the item's photos a camera or picker result is for. [what] names it on the buttons ("Take tag photo"),
@@ -27,6 +30,9 @@ enum class PhotoTarget(val what: String) {
     ITEM("photo"),
     TAG("tag photo"),
     TAG_BACK("photo of the tag's back");
+
+    /** A new tag photo opens the Crop the tag screen; the item photo doesn't. */
+    val isTag: Boolean get() = this != ITEM
 
     fun get(form: ItemForm): String? = when (this) {
         ITEM -> form.photoFile
@@ -42,11 +48,29 @@ enum class PhotoTarget(val what: String) {
 }
 
 /**
+ * A photo on the Crop the tag screen, for [target]. [source] names either a full-size photo set aside for cropping
+ * ([setAside] true: [PhotoStore.setAsideFile], deleted once it's cropped or the crop is cancelled) or a tag photo
+ * already in the form ([PhotoStore.file]: kept; the cut-out is saved as a new photo).
+ */
+data class CropRequest(val target: PhotoTarget, val source: String, val setAside: Boolean) {
+    /** For saving across Android closing the app. */
+    fun toList(): List<String> = listOf(target.name, source, setAside.toString())
+
+    companion object {
+        fun fromList(values: List<String>): CropRequest? = runCatching {
+            CropRequest(PhotoTarget.valueOf(values[0]), values[1], values[2].toBooleanStrict())
+        }.getOrNull()
+    }
+}
+
+/**
  * The add / edit form. [id] 0 = a new item.
  *
  * Photos are imported into the photos folder as soon as they are taken or chosen. Ones the user doesn't end up
  * keeping (replaced, removed, or the edit is cancelled) are deleted here; the item's earlier photos are deleted
  * by the repository only once the change is saved.
+ *
+ * A new tag photo is set aside full size and opens the Crop the tag screen ([crop]); only the cut-out joins the form.
  *
  * [newTagReader] makes an OCR reader for Read tag. It is called only when the user taps the button, off the main
  * thread, and the reader is closed as soon as it's done (light on the phone).
@@ -91,6 +115,10 @@ class EditItemViewModel(
     var tagChoices by mutableStateOf<TagChoices?>(null)
         private set
 
+    /** The photo on the Crop the tag screen while it's open; null otherwise. */
+    var crop by mutableStateOf<CropRequest?>(null)
+        private set
+
     private var initial = ItemForm()
     private var original: Item? = null
     private val imported = mutableSetOf<String>()
@@ -127,11 +155,70 @@ class EditItemViewModel(
 
     fun newCaptureUri(): Uri = photos.newCaptureUri()
 
-    fun importCapture(target: PhotoTarget) = importWith(target) { photos.importCapture() }
+    fun importCapture(target: PhotoTarget) =
+        if (target.isTag) setAsideWith(target) { photos.setAsideCapture() } else importWith(target) { photos.importCapture() }
 
-    fun importPicked(target: PhotoTarget, uri: Uri) = importWith(target) { photos.import(uri) }
+    fun importPicked(target: PhotoTarget, uri: Uri) =
+        if (target.isTag) setAsideWith(target) { photos.setAside(uri) } else importWith(target) { photos.import(uri) }
 
     fun removePhoto(target: PhotoTarget) = setPhoto(target, null)
+
+    /** Crop tag photo: opens the Crop the tag screen on the tag photo already in the form. */
+    fun cropSaved(target: PhotoTarget) {
+        val name = target.get(form) ?: return
+        if (busy || crop != null) return
+        crop = CropRequest(target, name, setAside = false)
+    }
+
+    /** The photo file [request] is about. */
+    fun cropFile(request: CropRequest): File =
+        if (request.setAside) photos.setAsideFile(request.source) else photos.file(request.source)
+
+    /** After Android closed the app on the Crop the tag screen: opens it again if the photo is still there. */
+    fun restoreCrop(request: CropRequest) {
+        if (crop == null && cropFile(request).exists()) crop = request
+    }
+
+    /**
+     * Done (or Use whole photo, with [CropBox.WHOLE]): saves the part [box] of the photo, turned [turns] quarter
+     * turns, as the tag photo.
+     */
+    fun finishCrop(box: CropBox, turns: Int) {
+        val request = crop ?: return
+        crop = null
+        importWith(request.target) {
+            try {
+                photos.importCrop(cropFile(request), box, turns)
+            } finally {
+                if (request.setAside) photos.deleteSetAside(request.source)
+            }
+        }
+    }
+
+    /** Cancel or Back: keeps the photo the form had before. */
+    fun cancelCrop() {
+        val request = crop ?: return
+        crop = null
+        if (request.setAside) viewModelScope.launch { photos.deleteSetAside(request.source) }
+    }
+
+    /** A copy of [file] small enough to show on the Crop the tag screen. */
+    suspend fun cropPreview(file: File, longSide: Int): Bitmap = photos.preview(file, longSide)
+
+    private fun setAsideWith(target: PhotoTarget, keep: suspend () -> String) {
+        viewModelScope.launch {
+            busy = true
+            try {
+                crop = CropRequest(target, keep(), setAside = true)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                message = "Couldn't read that photo. Try again or choose another one."
+            } finally {
+                busy = false
+            }
+        }
+    }
 
     private fun importWith(target: PhotoTarget, read: suspend () -> String) {
         viewModelScope.launch {
@@ -226,5 +313,6 @@ class EditItemViewModel(
     /** Leaving without saving: drop the photos imported during this edit. */
     override fun onCleared() {
         if (!saved) imported.forEach { photos.file(it).delete() }
+        crop?.takeIf { it.setAside }?.let { photos.setAsideFile(it.source).delete() }
     }
 }

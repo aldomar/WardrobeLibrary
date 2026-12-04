@@ -159,6 +159,31 @@ save-to-a-file and restore come right after Phase 2, before friends and family t
   plan's single "Copy to notes" choice, which would have pasted the Spanish and French copies too.
 - `NoInternetPermissionTest` (on the phone) checks the installed app doesn't ask for the internet.
 
+## 2026-12-04: Crop the tag (Phase 2, PR 4)
+- **Why**: on the phone, Read tag found little. Measured on the PC with the same Tesseract and language files
+  (`tools/ocr-eval/`, plan `docs/plans/tag-crop.md`): cropping and turning the tag, enlarging it 2×, stretching
+  the contrast and reading it twice raised the care instructions found from 5 to 11 of 17.
+- **The crop screen opens automatically** after every new tag photo (owner's choice); "Use whole photo" skips it.
+  A **Crop tag photo** button crops a tag photo already saved.
+- **Crop from the full-size original**: a new tag photo is set aside full size in the app's cache (`cache/crop`, not
+  shared with other apps) until Done; only the cut-out is saved (at most 1,600 px, as before), and the full-size copy
+  is deleted. Only the box's part of the photo is loaded (`BitmapRegionDecoder`), so a big photo doesn't fill memory.
+  A picked photo is copied aside, because the permission to read it doesn't outlast Android closing the app.
+- **The box is kept as fractions of the photo as shown** (`photo/CropMath`, pure Kotlin, unit-tested) and mapped
+  back to the stored file through the camera's EXIF turn plus the user's turns. The box turns with the photo.
+- **Accessible without dragging** (WCAG 2.2, 2.5.7): tapping two opposite corners also sets the box, and TalkBack
+  gets six actions on the photo (move up, down, left, right, bigger, smaller) and a spoken description of where the
+  box is. A drag that starts outside the box scrolls the page instead (it scrolls at large font sizes).
+- **Reader** (`TesseractTagReader` + `ocr/OcrPrep`, pure Kotlin, unit-tested): gray and contrast stretch (darkest 1%
+  to black, lightest 1% to white) and the 2× enlarging in one drawing step, capped at 3,200 px on the long side so an
+  uncropped photo isn't too big; then Tesseract's "one block" (6) and "scattered text" (11) layouts, the texts joined
+  with exact repeats dropped. Was: automatic layout (3) on the gray photo. Slower; to be timed on the phone.
+- **Not now**: stitched and dotted letters (the PC tests found cropping doesn't fix them); automatic turning
+  (needs another language file); cropping the item photo.
+- **`tools/ocr-eval/`** (owner's choice): the PC scoring kit, a few small files; the photos stay in
+  `testdata-local/` (git-ignored). Tesseract for Windows (UB Mannheim build, Apache 2.0) is installed on the PC only.
+  No new library in the app.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the
