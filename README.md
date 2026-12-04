@@ -13,7 +13,8 @@ Phase 1, the catalog:
 - A **care symbol picker** where every symbol is shown with its meaning in words.
 - An **item page** with the care instructions written out, and delete (which also removes the photos).
 
-How to use it: `docs/USAGE.md`. Built to work with TalkBack and large text.
+How to use it: `docs/USAGE.md`, also on the website: https://aldomar.github.io/WardrobeLibrary/ (guide,
+privacy, and later the download). Built to work with TalkBack and large text.
 
 In progress: reading the tag's text automatically, on the phone, with the open-source Tesseract OCR (Phase 2).
 Then recognising care symbols with the camera (Phase 3).

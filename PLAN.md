@@ -17,6 +17,9 @@ Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean 
       Care symbols drawn as vector icons with spoken labels.
 - [ ] **2. Read the tag text**: on-device OCR of the tag photo, then pure-Kotlin parsing of fiber content
       ("60% cotton, 40% polyester") and care words ("machine wash cold") into suggested fields to confirm.
+- [ ] **2b. Backup and restore** (owner, 2026-12-04, after the closet was lost once): save the closet (database and
+      photos) to one file in a folder the user picks, and restore it, on the phone, no internet. Needed before
+      friends and family test the app.
 - [ ] **3. Read the care symbols**: pick a free, openly licensed dataset; train a small detector in free Colab
       (`ml/`); export to TFLite/LiteRT; run on the phone; suggestions with confidence, user confirms.
       Measure accuracy on a held-out set and write it up in `ml/README.md` (great portfolio material).
@@ -29,10 +32,14 @@ Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean 
       "wore it today" log.
 - [ ] **5. Closet insights**: not worn in N days, most and least worn, laundry groups ("these can wash together cold").
 
+## Alongside the phases
+- **Website** (GitHub Pages, `site/`): user guide, privacy, and later the download for friends and family testers.
+  Plan: `docs/plans/github-pages.md`.
+- **Design review** (the app is plain black and white for now), then **restyle the website to match** (owner, 2026-12-04).
+
 ## Ideas parking lot (not planned yet)
 - Background removal for cleaner item photos (on-device only)
 - Subcategories (shorts, skirts, pants…) and a seasonal tag (owner, 2026-12-03)
 - Packing lists for a trip
-- Backup and restore to a file the user picks
 - Outfit suggestions from what hasn't been worn lately
 - Laundry-day reminders (local notifications only)

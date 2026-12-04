@@ -111,6 +111,20 @@ project commands. Moved so `/pickup`, `/wrapup` and `/handoff` work and are kept
 - **Second tag photo** (back of the tag): new column, database schema version 2 with a real `Migration`.
 - Tag languages: English plus the usual Spanish and French copies.
 
+## 2026-12-04: Backup and restore becomes phase 2b
+The owner's closet was lost once when the app disappeared from the phone (not the database upgrade: the app was
+gone before the new build was installed). With cloud backup off on purpose, the closet only lives in the app, so
+save-to-a-file and restore come right after Phase 2, before friends and family test the app.
+
+## 2026-12-04: Website on GitHub Pages (`docs/plans/github-pages.md`)
+- For friends and family who will test the app: home, guide, privacy; download later, with the first release.
+- Plain HTML and CSS in `site/`, published by `.github/workflows/pages.yml` (builds only on pull requests,
+  publishes from `main`). Not from `docs/`, which holds working notes.
+- The guide page is made from `docs/USAGE.md` by **pandoc** (GPL-2.0-or-later, John MacFarlane), installed only on
+  GitHub's build machine; nothing of it ships in the app or the site. GitHub's actions (`checkout`,
+  `configure-pages`, `upload-pages-artifact`, `deploy-pages`): MIT License.
+- No cookies, analytics, JavaScript or third-party files. Black and white like the app until its design review.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the
