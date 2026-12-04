@@ -7,7 +7,8 @@ The app opens on **Closet**: a grid of photos of everything you've added, newest
 
 - **Search**: type in the box at the top. It looks in names, brands, colors, materials and notes. Several words
   narrow it down ("blue linen" finds items that mention both).
-- **Categories**: tap a chip (Tops, Bottoms, Shoes, ...) to see only that kind of item. Tap **All** to see
+- **Categories**: tap **Tops** or **Bottoms** to see only those. For anything else, tap **More** and pick from the
+  list (it shows how many items each category has); the chip then shows that category's name. Tap **All** to see
   everything again. The chosen chip has a check mark.
 - Tap a photo to see the item. Tap **Add item** to add a new one.
 

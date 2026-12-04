@@ -94,6 +94,9 @@ project commands. Moved so `/pickup`, `/wrapup` and `/handoff` work and are kept
 - **Size dropdown**: the lists (letters, US numeric 0–20, US and EU shoe sizes, One size) live in `SizeOptions`.
   Sizes are saved as text, so these lists can change without a migration.
 - **Colors**: 16 named colors with swatches (`ColorPalette`) plus any color typed in. Items save the name only.
+- **Category chips** (owner's choice after the first phone test): All, Tops, Bottoms, then "More ▾" with the
+  other categories and their item counts. Ten chips needed a sideways swipe that was easy to miss. The pinned
+  ones are fixed (`CategoryFilter.PINNED`), not "most used", so chips never move around.
 - **Search box state** is Compose state in the ViewModel, not a Flow, so typing never lags or moves the cursor.
 - **Text** is written in Kotlin, not `strings.xml`, like the category and care labels; it moves to string
   resources if the app is ever translated.

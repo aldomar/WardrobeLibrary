@@ -1,22 +1,25 @@
 package com.wardrobelibrary.ui.closet
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
@@ -28,14 +31,19 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wardrobelibrary.R
 import com.wardrobelibrary.model.Category
+import com.wardrobelibrary.model.CategoryFilter
 import com.wardrobelibrary.model.Item
 import com.wardrobelibrary.model.ItemSearch
 import com.wardrobelibrary.ui.common.AppIcon
@@ -57,6 +65,7 @@ fun ClosetScreen(
     val shown = remember(allItems, category, query) {
         allItems?.let { ItemSearch.filter(it, category, query) }
     }
+    val counts = remember(allItems) { CategoryFilter.counts(allItems.orEmpty()) }
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Closet") }) },
@@ -87,7 +96,7 @@ fun ClosetScreen(
                 SearchBox(query = query, onQueryChange = { viewModel.query = it })
             }
             fullWidth {
-                CategoryChips(selected = category, onSelect = { viewModel.category = it })
+                CategoryChips(selected = category, counts = counts, onSelect = { viewModel.category = it })
             }
             when {
                 everything.isEmpty() -> fullWidth {
@@ -124,23 +133,75 @@ private fun SearchBox(query: String, onQueryChange: (String) -> Unit) {
     )
 }
 
+/**
+ * All, Tops, Bottoms, then "More" with the other categories in a list (with item counts), so the row fits on
+ * one line. A category picked from More takes the More chip's place ("Shoes", with a check mark). The row still
+ * scrolls sideways if very large text makes it too wide.
+ */
 @Composable
-private fun CategoryChips(selected: Category?, onSelect: (Category?) -> Unit) {
-    val choices: List<Category?> = listOf(null) + Category.entries
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(choices, key = { it?.id ?: "all" }) { choice ->
-            val isSelected = choice == selected
-            FilterChip(
-                selected = isSelected,
-                onClick = { onSelect(choice) },
-                label = { Text(choice?.label ?: "All") },
-                // A check mark as well as the color change, so the choice never relies on color alone.
-                leadingIcon = if (isSelected) {
-                    { AppIcon(R.drawable.ic_check, contentDescription = null) }
-                } else {
-                    null
-                },
-            )
+private fun CategoryChips(selected: Category?, counts: Map<Category, Int>, onSelect: (Category?) -> Unit) {
+    Row(
+        Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        CategoryChip("All", selected == null) { onSelect(null) }
+        CategoryFilter.PINNED.forEach { category ->
+            CategoryChip(category.label, selected == category) { onSelect(category) }
+        }
+        MoreChip(selected = selected?.takeIf { it in CategoryFilter.MORE }, counts = counts, onSelect = onSelect)
+    }
+}
+
+/** A check mark as well as the color change, so the choice never relies on color alone. */
+private fun checkIfSelected(isSelected: Boolean): (@Composable () -> Unit)? =
+    if (isSelected) {
+        { AppIcon(R.drawable.ic_check, contentDescription = null) }
+    } else {
+        null
+    }
+
+@Composable
+private fun CategoryChip(label: String, isSelected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = isSelected,
+        onClick = onClick,
+        label = { Text(label) },
+        leadingIcon = checkIfSelected(isSelected),
+    )
+}
+
+@Composable
+private fun MoreChip(selected: Category?, counts: Map<Category, Int>, onSelect: (Category?) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        FilterChip(
+            selected = selected != null,
+            onClick = { open = true },
+            label = { Text(selected?.label ?: "More") },
+            leadingIcon = checkIfSelected(selected != null),
+            trailingIcon = { AppIcon(R.drawable.ic_arrow_drop_down, contentDescription = null) },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            CategoryFilter.MORE.forEach { category ->
+                val count = counts[category] ?: 0
+                DropdownMenuItem(
+                    text = { Text(category.label) },
+                    onClick = {
+                        open = false
+                        onSelect(category)
+                    },
+                    leadingIcon = checkIfSelected(category == selected),
+                    // Shows "8"; TalkBack reads "8 items".
+                    trailingIcon = {
+                        Text(
+                            count.toString(),
+                            modifier = Modifier.semantics {
+                                contentDescription = if (count == 1) "1 item" else "$count items"
+                            },
+                        )
+                    },
+                )
+            }
         }
     }
 }
