@@ -62,6 +62,8 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation(libs.coil.compose)
     implementation(libs.kotlinx.serialization.json)
+    // On-device OCR for "Read tag". Language data (tessdata_fast eng/spa/fra) is in src/main/assets/tessdata.
+    implementation(libs.tesseract4android)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.wardrobelibrary.WardrobeApp
+import com.wardrobelibrary.ocr.TesseractTagReader
 import com.wardrobelibrary.ui.closet.ClosetScreen
 import com.wardrobelibrary.ui.closet.ClosetViewModel
 import com.wardrobelibrary.ui.detail.ItemDetailScreen
@@ -58,7 +59,9 @@ fun WardrobeNavHost(app: WardrobeApp) {
         composable<EditItemRoute> { entry ->
             val route = entry.toRoute<EditItemRoute>()
             EditItemScreen(
-                viewModel = viewModel { EditItemViewModel(app.repository, app.photoStore, route.id) },
+                viewModel = viewModel {
+                    EditItemViewModel(app.repository, app.photoStore, route.id, newTagReader = { TesseractTagReader.create(app) })
+                },
                 photoFile = photoFile,
                 onClose = { if (nav.currentBackStackEntry == entry) nav.popBackStack() },
             )
