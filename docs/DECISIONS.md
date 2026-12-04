@@ -101,6 +101,16 @@ project commands. Moved so `/pickup`, `/wrapup` and `/handoff` work and are kept
 - **Text** is written in Kotlin, not `strings.xml`, like the category and care labels; it moves to string
   resources if the app is ever translated.
 
+## 2026-12-04: Phase 2 plan agreed (`docs/plans/phase2-tag-text.md`)
+- **OCR: Tesseract** (`tesseract4android`, Apache 2.0), not Google ML Kit. ML Kit's terms say it sends usage metrics
+  to Google, and the Google APIs Terms say "You will not interfere with this monitoring". Blocking them by removing
+  the `INTERNET` permission could count as interfering, and keeping the permission breaks the no-internet rule. The
+  owner chose to stay clear of the question. Behind a `TagReader` interface, so PaddleOCR (Apache 2.0) can replace
+  it later if accuracy disappoints.
+- **Material parts** (Shell, Lining…): `MaterialPart.part`, an optional field in the saved JSON, so no migration.
+- **Second tag photo** (back of the tag): new column, database schema version 2 with a real `Migration`.
+- Tag languages: English plus the usual Spanish and French copies.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the
