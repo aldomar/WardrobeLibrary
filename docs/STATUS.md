@@ -13,7 +13,7 @@ _Rewritten at the end of every session (`/wrapup`)._
   `ui/edit/TagChoicesSheet`, `NoInternetPermissionTest` (on the phone), docs (README, USAGE, DECISIONS, site).
   Model tests (TagChoices, ItemForm, TagTextParser: 43) pass with the scratch compiler; nothing Android compiled yet.
 - It builds (owner; JitPack first failed because AVG antivirus re-signs HTTPS, fixed on the owner's PC). On the phone
-  it reads little: the cardigan's care side nothing. `NoInternetPermissionTest` passes. PR 3 open as it is.
+  it reads little: the cardigan's care side nothing. `NoInternetPermissionTest` passes. PR 3 open as it is (#9).
   Measured on the PC (Tesseract 5.4 installed at `C:\Program Files\Tesseract-OCR`, same fast files): cropping +
   turning the tag is the big win (care 5 → 11 of 17); stitched and dotted tags stay unreadable.
 - Next step: when PR 3 is merged, PR 4 on a new branch from `main`: `docs/plans/tag-crop.md` (agreed: crop screen
@@ -36,7 +36,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 - Phase 0 done: empty Compose app runs on the phone (package `com.wardrobelibrary`).
 - Phase 1 plan agreed: `docs/plans/phase1-catalog.md`. PR 1 (dependencies) and PR 2 (data + care symbols) merged.
 - Phase 1 (catalog) done: PR 3 (screens) merged.
-- Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. PR 2 (parser, #8) merged. PR 3 (Read tag) open. PR 4 (crop the tag photo) planned and agreed.
+- Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. PR 2 (parser, #8) merged. PR 3 (Read tag, #9) open. PR 4 (crop the tag photo) planned and agreed.
 - Website (GitHub Pages) live. Phase 2b (backup and restore) added to the roadmap.
 
 ## Open branches and PRs
@@ -47,7 +47,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 - `feature/phase2-data`: Phase 2, PR 1 (#6), merged.
 - `feature/github-pages`: website (#7), merged.
 - `feature/phase2-parser`: Phase 2, PR 2 (#8), merged.
-- `feature/phase2-read-tag`: Phase 2, PR 3, open.
+- `feature/phase2-read-tag`: Phase 2, PR 3 (#9), open.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.
