@@ -186,6 +186,29 @@ save-to-a-file and restore come right after Phase 2, before friends and family t
   `testdata-local/` (git-ignored). Tesseract for Windows (UB Mannheim build, Apache 2.0) is installed on the PC only.
   No new library in the app.
 
+## 2026-12-04: Backup and restore (Phase 2b, `docs/plans/phase2b-backup.md`)
+- **One `.zip` file** in a folder the user picks with Android's own "Save to" / "Open" screens (Storage Access
+  Framework): no storage permission, no new library (`java.util.zip`, kotlinx.serialization already in the app).
+  Inside: `backup.json` (what it is, format version), `items.json` (every item field by field, ids kept for Phase
+  4's outfits), `photos/` (copied as they are, stored without compression).
+- **Not a copy of the database file**, which is tied to one schema version. The backup has its **own format version**
+  (1): a new database column becomes a new JSON field with a default, so old backups still restore. A newer format
+  is refused ("update the app first"). Rules beside the code (`backup/BackupFormat.kt`); the committed sample
+  `app/src/test/resources/backup/format1/` must always restore (`BackupFormatTest`).
+- **Restore replaces the closet** (owner: it's for a new phone or a reinstall). The whole file is checked first
+  (counts, every photo present, only plain photo names, size limits); photos go in first, then the items are
+  swapped in one database transaction; if anything fails, the closet is untouched. No "add to my closet".
+- The file is **not encrypted**; the guide and privacy page say so. Picking Google Drive as the folder is the
+  user's choice; the app still has no internet permission. Last-backup date kept in a small settings file.
+- **New Settings screen** (Closet's top bar), owner's choice, also showing the app's version. New icon
+  `ic_settings.xml`: Material icon "settings", Apache License 2.0 (Google), like the other seven.
+
+## 2026-12-04: App version rule
+Every PR that changes the app adds 1 to `versionCode` and sets `versionName` to `"0.<versionCode>"` (Phase 2b: build
+2, "0.2"). `1.0` is kept for the first release to friends and family. Shown in Settings and written into backups, so
+a build on a phone, or a backup, can be matched to its code. Android only compares `versionCode`, so 0.2 installs
+over the old 1.0 (build 1).
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the

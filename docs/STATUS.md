@@ -5,14 +5,14 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase2b-backup` (from `main`). Plan agreed and committed; no code yet, no PR yet.
+- Branch: `feature/phase2b-backup` (from `main`). Phase 2b built (one PR, not opened yet).
 - Done: **Phase 2 (read the tag) is finished**: PRs #6, #8, #9, #10 merged (#10: Crop the tag, 2026-12-04). Clear
   printed tags read well on the phone; stitched, woven and dotted tags still struggle (accepted for now).
-- Half done: nothing.
-- Next step: **build Phase 2b** from `docs/plans/phase2b-backup.md` (agreed 2026-12-04): Settings screen with the
-  app version (build 2, "0.2"), save a backup (.zip: items.json + photos), restore that replaces the closet. One PR.
+- Half done: **Phase 2b, backup and restore**: built; owner's phone test passed 2026-12-04 (saved to Downloads,
+  uninstalled, reinstalled to an empty closet, restored: everything back). Version is now 0.2 (build 2).
+- Next step: owner reviews and merges the Phase 2b PR (plan `docs/plans/phase2b-backup.md`).
 - Handoff package: none.
-- Owner first: nothing needed. Optional: run `tools/ocr-eval/eval.sh` on the PC (about 400 Tesseract readings,
+- Owner first: review the Phase 2b PR. Optional: run `tools/ocr-eval/eval.sh` on the PC (about 400 Tesseract readings,
   takes a while) to check the kit end to end; then delete the old copy in `testdata-local/ocr-eval/`.
 - Later, for hard tags (stitched, woven, dotted): try the bigger "best" language files on the PC first with the kit,
   or PaddleOCR behind `TagReader`; Phase 3 reads the care symbols from the picture anyway.
@@ -27,13 +27,15 @@ _Rewritten at the end of every session (`/wrapup`)._
   `testDebugUnitTest` takes ~10 minutes there, so run it in the background. For quick checks of pure-Kotlin code,
   the Kotlin compiler and JUnit jars in the Gradle cache run from a scratch folder in seconds (DECISIONS, parser). If KSP fails with "failed to make
   parent directories" (after a crash), run `gradlew --stop` and delete `app/build/generated/ksp` and `app/build/kspCaches`.
+  Never run Gradle here while Android Studio builds or syncs: the two break Kotlin's caches ("Could not close
+  incremental caches"). Fix: `gradlew --stop`, delete `app/build/kotlin`, build again.
 
 ## Now
 - Phase 0 done: empty Compose app runs on the phone (package `com.wardrobelibrary`).
 - Phase 1 plan agreed: `docs/plans/phase1-catalog.md`. PR 1 (dependencies) and PR 2 (data + care symbols) merged.
 - Phase 1 (catalog) done: PR 3 (screens) merged.
 - Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. PR 2 (parser, #8) merged. PR 3 (Read tag, #9) merged. PR 4 (crop the tag photo, #10) merged. Phase 2 done: clear print reads well, stitched and dotted tags still struggle.
-- Website (GitHub Pages) live. Phase 2b (backup and restore) is next.
+- Website (GitHub Pages) live. Phase 2b (backup and restore) plan agreed 2026-12-04, built, being tested.
 
 ## Open branches and PRs
 - `setup/project`: merged.
@@ -45,7 +47,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 - `feature/phase2-parser`: Phase 2, PR 2 (#8), merged.
 - `feature/phase2-read-tag`: Phase 2, PR 3 (#9), merged.
 - `feature/phase2-tag-crop`: Phase 2, PR 4 (#10), merged.
-- `feature/phase2b-backup`: Phase 2b, plan agreed, building next.
+- `feature/phase2b-backup`: Phase 2b (backup and restore, Settings, version 0.2), PR not opened yet.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.

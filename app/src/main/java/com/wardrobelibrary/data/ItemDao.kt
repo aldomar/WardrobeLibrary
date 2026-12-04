@@ -28,4 +28,19 @@ interface ItemDao {
 
     @Query("DELETE FROM items WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    // For backup and restore (`backup/ClosetBackup`). Restore runs deleteAll + insertAll in one transaction.
+
+    @Query("SELECT * FROM items ORDER BY id")
+    suspend fun getAll(): List<ItemEntity>
+
+    @Query("SELECT COUNT(*) FROM items")
+    suspend fun count(): Int
+
+    /** Inserts the items with their own ids (restore keeps ids, so later outfits still point to them). */
+    @Insert
+    suspend fun insertAll(items: List<ItemEntity>)
+
+    @Query("DELETE FROM items")
+    suspend fun deleteAll()
 }

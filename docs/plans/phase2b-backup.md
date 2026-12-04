@@ -59,8 +59,9 @@ A normal `.zip` file (opens on a PC too):
 - **Pure Kotlin, unit-tested** (`backup/BackupFormat`, no Android imports): items to JSON and back, version checks,
   checking a file before restoring (every photo the items name is in the zip; only plain `uuid.jpg` names, so a
   crafted file can't write outside the photos folder; size limits).
-- **Android side** (`backup/BackupManager`): streams the zip to and from the picked file on a background thread,
-  with a progress bar ("Saving photo 40 of 85"). After saving, it reads the file back to check it.
+- **Android side** (`backup/ClosetBackup`; the zip itself is `backup/BackupArchive`, pure Kotlin): streams the
+  zip to and from the picked file on a background thread, with a progress bar ("Saving photo 40 of 85").
+  After saving, it reads the file back to check it.
 - **Restore is all or nothing**: unpack into a private temporary folder and check everything first; copy the photos
   in; then, in one database transaction, replace all items; then delete photos no item uses any more. If any step
   fails before the transaction, the added photos are removed and the old closet is untouched.
