@@ -57,6 +57,20 @@ should also be blocked.
 They had been created under `.gradle/.claude/commands/`, which is git-ignored and not where Claude Code looks for
 project commands. Moved so `/pickup`, `/wrapup` and `/handoff` work and are kept in git.
 
+## 2026-12-04: Care symbols, data layer shape
+- 39 symbols in the ASTM D5489 / ISO 3758 style, labelled with US wording plus °C ("Machine wash cold, 30 °C").
+  Saved by lowercase codes (`wash_30`, `iron_no`), not by enum names, so the Kotlin can be tidied without touching
+  saved data. `CareSymbolTest` holds the list of released codes; it may only grow.
+- "One per group" from the plan became one per **slot**: Dry has tumble drying and natural drying, Iron has ironing
+  and "do not steam", Professional care has dry and wet cleaning, because real labels combine those.
+- Icons are our own line drawings in Compose (no copied artwork, so no license to track). Letters P, F, W are drawn at
+  a fixed size so they still fit at 200% font size; the words next to the icon carry the meaning.
+- Search and category filtering run in Kotlin (`ItemSearch`), not SQL: a closet is hundreds of items, and searching
+  JSON columns with `LIKE` would also match the JSON field names.
+- Photos are saved as file names only (not paths), inside `filesDir/photos`. The repository deletes replaced and
+  deleted photos, and refuses names that point outside that folder.
+- Database file `wardrobe.db`, schema version 1, exported to `app/schemas/`.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the

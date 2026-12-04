@@ -5,22 +5,26 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase1-deps` (Phase 1, PR 1), PR #3 open, waiting for the owner's review.
-- Done: dependencies added (Room, KSP, Navigation, Coil, serialization), old versions updated, Kotlin 2.2.10 → 2.4.10,
-  cloud backup off, Claude Code commands moved to `.claude/commands/`.
+- Branch: `feature/phase1-data` (Phase 1, PR 2), PR open, waiting for the owner's review.
+- Done: categories, 39 care symbols (codes locked by tests) and their Compose icons, materials parsing, search,
+  Room entity/DAO/database (schema v1 exported), repository that also deletes photo files. 40 JVM unit tests pass.
 - Half done: nothing.
-- Next step: after merge, start `feature/phase1-data` from `main` for Phase 1, PR 2 (data + care symbols).
+- Next step: after merge, start `feature/phase1-screens` from `main` for Phase 1, PR 3 (screens + README/USAGE).
 - Handoff package: none.
-- Owner first: Gradle sync + build in Android Studio, check the blank app still runs on the phone, then merge.
+- Owner first: in Android Studio, run `ItemDaoTest` (app/src/androidTest) on the phone or emulator and look at the
+  care icon preview in `ui/care/CareSymbolIcon.kt`; then merge.
+- Running Gradle from the VS Code terminal needs Android Studio's Java first:
+  `$env:JAVA_HOME = "D:\Android\Android Studio\jbr"` (the Kotlin extension's bundled Java has no `jlink`).
 
 ## Now
 - Phase 0 done: empty Compose app runs on the phone (package `com.wardrobelibrary`).
-- Phase 1 plan agreed: `docs/plans/phase1-catalog.md`. PR 1 (dependencies) in review.
-- Next: PR 2 (data + care symbols), then PR 3 (screens).
+- Phase 1 plan agreed: `docs/plans/phase1-catalog.md`. PR 1 (dependencies) merged; PR 2 (data + care symbols) in review.
+- Next: PR 3 (screens).
 
 ## Open branches and PRs
 - `setup/project`: merged.
-- `feature/phase1-deps`: Phase 1, PR 1 (#3), in review.
+- `feature/phase1-deps`: Phase 1, PR 1 (#3), merged.
+- `feature/phase1-data`: Phase 1, PR 2, in review.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.
