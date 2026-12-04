@@ -1,4 +1,4 @@
-package com.wardrobelirary
+package com.wardrobelibrary
 
 import org.junit.Test
 

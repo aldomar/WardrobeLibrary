@@ -1,4 +1,4 @@
-package com.wardrobelirary.ui.theme
+package com.wardrobelibrary.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
