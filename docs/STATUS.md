@@ -11,7 +11,7 @@ _Rewritten at the end of every session (`/wrapup`)._
   (`PhotoStore`), the reader's prep and two readings (`ocr/OcrPrep`), the PC kit (`tools/ocr-eval/`), docs.
   Pure tests (29) pass with the scratch compiler. **On the phone (owner): clear printed tags read great; tags that
   aren't in clear print (stitched, woven, dotted) still struggle**, as the PC tests predicted. Owner: move on for now.
-  PR 4 open.
+  PR 4 open (#10).
 - Next step: when PR 4 is merged, Phase 2 is done. Then **Phase 2b, backup and restore** (`PLAN.md`): write
   `docs/plans/phase2b-backup.md` (one page) and get it agreed before coding, on a new branch from `main`.
 - Handoff package: none.
@@ -35,7 +35,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 - Phase 0 done: empty Compose app runs on the phone (package `com.wardrobelibrary`).
 - Phase 1 plan agreed: `docs/plans/phase1-catalog.md`. PR 1 (dependencies) and PR 2 (data + care symbols) merged.
 - Phase 1 (catalog) done: PR 3 (screens) merged.
-- Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. PR 2 (parser, #8) merged. PR 3 (Read tag, #9) merged. PR 4 (crop the tag photo) open: clear print reads well, stitched and dotted tags still struggle.
+- Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. PR 2 (parser, #8) merged. PR 3 (Read tag, #9) merged. PR 4 (crop the tag photo, #10) open: clear print reads well, stitched and dotted tags still struggle.
 - Website (GitHub Pages) live. Phase 2b (backup and restore) added to the roadmap.
 
 ## Open branches and PRs
@@ -47,7 +47,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 - `feature/github-pages`: website (#7), merged.
 - `feature/phase2-parser`: Phase 2, PR 2 (#8), merged.
 - `feature/phase2-read-tag`: Phase 2, PR 3 (#9), merged.
-- `feature/phase2-tag-crop`: Phase 2, PR 4, open.
+- `feature/phase2-tag-crop`: Phase 2, PR 4 (#10), open.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.
