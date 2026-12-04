@@ -5,17 +5,20 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase2-parser` (Phase 2, PR 2 of 3), just created from `main`; only this STATUS update on it,
-  no PR yet. Plan: `docs/plans/phase2-tag-text.md` ("How it's built" → Parser).
-- Done: Phase 2 PR 1 (#6: material parts, back-of-tag photo, schema version 2) and the website (#7) are merged.
-  The site is live at https://aldomar.github.io/WardrobeLibrary/ (home, guide from `docs/USAGE.md`, privacy).
-- Half done: nothing.
-- Next step: write `model/TagTextParser` (pure Kotlin, no new libraries): OCR-slip cleanup, fiber + part + care-phrase
-  tables, Spanish/French copies counted once, column-split percents (pants). Tests: one per file in
-  `app/src/test/resources/tags/`, checked against the right answers in its README. Tag photos for PR 3 are in
+- Branch: `feature/phase2-parser` (Phase 2, PR 2 of 3). Plan: `docs/plans/phase2-tag-text.md`.
+- Done: Phase 2 PR 1 (#6) and the website (#7) are merged; site live at https://aldomar.github.io/WardrobeLibrary/.
+- Done on this branch: `model/TagTextParser` (+ `TagVocabulary`, `CarePhrases`) and `TagTextParserTest`
+  (24 tests: the five real tags, OCR slips, parts, languages, care phrases). All pass when compiled outside Gradle;
+  how it reads a tag is in `docs/DECISIONS.md` (2026-12-04, parser).
+- Half done: `testDebugUnitTest` (Gradle) not run yet; then commit and open the PR.
+- Next step after this PR: PR 3, Read tag (Tesseract, `TagReader`, button and sheet, docs). Tag photos for it are in
   `testdata-local/tag-photos/` (git-ignored, this PC only).
 - Handoff package: none.
-- Owner first: nothing. Later: screenshots from a few sample items for the website's home page.
+- Owner first: nothing. Later: screenshots from a few sample items for the website's home page. Sample item photos:
+  Pexels (free license, no attribution needed); crop out brands and logos (the "unicef" box, the shoe insole).
+  Links (move to `docs/DECISIONS.md` when the screenshots go on the site): pexels.com/photo/19878531 (oak wardrobe),
+  /18984601 (dress in wardrobe), /6034060 (wardrobe with bag), /11689092 (floral dress in cabinet),
+  /14440412 (traditional costumes on wall: the red robe).
 - Nice to have later: the hand-wash care icon looks mitten-like and `steam_no` is busy; redraw if they bother you.
 - Running Gradle from the VS Code terminal needs Android Studio's Java first:
   `$env:JAVA_HOME = "D:\Android\Android Studio\jbr"` (the Kotlin extension's bundled Java has no `jlink`).

@@ -32,7 +32,7 @@ meaning: "60% COTTON 40% POLYESTER MACHINE WASH COLD". Turning that into "cotton
   `TagSuggestions(materials, careSymbols, otherLines)`.
   - Fixes common OCR slips before matching: `O`→`0` and `l`/`I`→`1` inside numbers ("6O %", "l00%"), stray spaces
     ("6 0 %"), mixed case, accents.
-  - Fibers: a dictionary of names and synonyms mapped to one saved word (spandex / elastane / Lycra → elastane,
+  - Fibers: a dictionary of names and synonyms mapped to one saved word (spandex / elastane / Lycra → spandex, owner's choice 2026-12-04,
     "poliéster" → polyester). Reuses `MaterialParser` for the number + fiber pairs.
   - Care words: a phrase table mapped to existing `CareSymbol` codes ("machine wash cold" → `wash_30`,
     "tumble dry low" → `tumble_low`, "cool iron" → `iron_low`, "dry clean only" → `dryclean_any`, "do not
