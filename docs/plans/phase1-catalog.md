@@ -49,7 +49,7 @@ Reading tag text (phase 2), the care-symbol model (phase 3), outfits and the wor
 background removal.
 
 ## PR plan
-1. **Fix the package typo + dependencies**: Room, KSP, Navigation, Coil, serialization; update the template's old
+1. **Dependencies** (the package typo was already fixed in Phase 0): Room, KSP, Navigation, Coil, serialization; update the template's old
    library versions; `allowBackup` off. App still shows a blank screen.
 2. **Data + care symbols**: entity, DAO, repository, `CareSymbol` table + icons, unit tests.
 3. **Screens**: closet grid, add/edit, picker, detail. Docs: `README.md`, `docs/USAGE.md`, `docs/STATUS.md`.
