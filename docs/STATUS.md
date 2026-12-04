@@ -5,7 +5,7 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase3-care-symbols` (new, from `main`; only this STATUS commit so far). No PR yet.
+- Branch: `feature/phase3-care-symbols` (new, from `main`; STATUS and the handoff brief so far). No PR yet.
 - Done: **Phase 2b (backup and restore) is finished**: PR #11 merged 2026-12-04. Settings screen with Save a backup,
   Restore from a backup and the app's version (now 0.2, build 2; rule in DECISIONS). Phone test passed: uninstalled,
   reinstalled, restored, everything back. Phase 2 (read the tag) finished before it (#6, #8, #9, #10).
