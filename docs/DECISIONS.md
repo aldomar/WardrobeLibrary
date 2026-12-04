@@ -178,6 +178,8 @@ save-to-a-file and restore come right after Phase 2, before friends and family t
   to black, lightest 1% to white) and the 2× enlarging in one drawing step, capped at 3,200 px on the long side so an
   uncropped photo isn't too big; then Tesseract's "one block" (6) and "scattered text" (11) layouts, the texts joined
   with exact repeats dropped. Was: automatic layout (3) on the gray photo. Slower; to be timed on the phone.
+- **Result on the phone** (owner): tags in clear print read great; stitched, woven and dotted ones still struggle.
+  Accepted for now (owner: "move on"); see below for later options.
 - **Not now**: stitched and dotted letters (the PC tests found cropping doesn't fix them); automatic turning
   (needs another language file); cropping the item photo.
 - **`tools/ocr-eval/`** (owner's choice): the PC scoring kit, a few small files; the photos stay in

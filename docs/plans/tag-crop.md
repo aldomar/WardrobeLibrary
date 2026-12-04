@@ -1,7 +1,8 @@
 # Plan: crop and turn the tag photo (Phase 2, PR 4)
 
-Status: **agreed 2026-12-04**. The crop screen opens automatically after every tag photo; the PC scoring kit goes
-in `tools/ocr-eval/` (owner's answers).
+Status: **agreed 2026-12-04, built in PR 4**. The crop screen opens automatically after every tag photo; the PC
+scoring kit goes in `tools/ocr-eval/` (owner's answers). On the phone: clear printed tags read great; stitched,
+woven and dotted tags still struggle (see "Not in this plan").
 
 ## Why
 On the phone, Read tag found little on real tags (the cardigan's care side: nothing). We measured why on the PC,
