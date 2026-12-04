@@ -8,7 +8,7 @@ Know what you own, how to care for it, and actually wear it.
 Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean Android architecture, accessibility.
 
 ## Phases
-- [ ] **0. Setup**: the owner creates an empty Compose project in Android Studio **at the repo root** (so VS Code and Android
+- [x] **0. Setup**: the owner creates an empty Compose project in Android Studio **at the repo root** (so VS Code and Android
       Studio open the same folder), checks it runs on the phone, then opens the folder in VS Code with the
       "Kotlin by JetBrains" extension and Claude Code. Add a Gradle-aware `.gitignore`, push to GitHub, first PR with these docs.
 - [ ] **1. Catalog**: add an item (photo + tag photo), category (tops, bottoms, dresses, outerwear, shoes,
@@ -26,6 +26,7 @@ Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean 
 
 ## Ideas parking lot (not planned yet)
 - Background removal for cleaner item photos (on-device only)
+- Subcategories (shorts, skirts, pants…) and a seasonal tag (owner, 2026-12-03)
 - Packing lists for a trip
 - Backup and restore to a file the user picks
 - Outfit suggestions from what hasn't been worn lately

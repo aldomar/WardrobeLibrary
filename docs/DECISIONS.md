@@ -21,6 +21,11 @@ as with Hangout Room. Unlike Hangout Room, the Gradle project sits at the repo r
 Kotlin in VS Code: the free "Kotlin by JetBrains" extension (alpha). Not "Java and Kotlin by IntelliJ IDEA", which needs a
 paid IntelliJ license.
 
+## 2026-12-03: Phase 1 plan agreed (`docs/plans/phase1-catalog.md`)
+Phone camera app + Photo Picker (no permissions), Room with exported schema, care symbols as a pure-Kotlin table with
+stable codes, Navigation Compose, Coil, `allowBackup` off. Sizes: a dropdown per category plus custom text, stored as text.
+Categories are a starting list with stable ids; subcategories (shorts/skirts/pants) and a seasonal tag may come later.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the

@@ -3,9 +3,9 @@
 Read this first in a new conversation. Keep it short: replace old status, don't add to it.
 
 ## Now
-- Phase: 0 (project setup). Repo and starter docs created.
-- Next: Phase 0 in `PLAN.md` (create the project in Android Studio, open it in VS Code), then write
-  `docs/plans/phase1-catalog.md` and agree it.
+- Phase 0 done: empty Compose app runs on the phone (package `com.wardrobelibrary`, fixed from a typo).
+- Phase 1 plan agreed: `docs/plans/phase1-catalog.md`.
+- Next: Phase 1, PR 1 (dependencies, `allowBackup` off), then PR 2 (data + care symbols).
 
 ## Open branches and PRs
 - (none yet)

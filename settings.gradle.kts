@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Wardrobe Lirary"
+rootProject.name = "Wardrobe Library"
 include(":app")

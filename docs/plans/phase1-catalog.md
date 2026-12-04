@@ -1,6 +1,6 @@
 # Phase 1 plan: Catalog
 
-Status: **draft, waiting for the owner's OK.** Nothing here is built yet.
+Status: **agreed 2026-12-03** (owner's answers below). Not built yet.
 
 ## Goal
 Add clothes and accessories with a photo and a tag photo, record their care symbols (picked by hand), materials and
@@ -8,10 +8,12 @@ details, and browse and search them. Everything stays on the phone. This is the 
 
 ## What the user can do
 1. **Closet** (home screen): a grid of item photos, filtered by category chips (All, Tops, Bottoms, Dresses, Outerwear,
-   Shoes, Jewelry, Bags, Hair, Other) and a search box (name, brand, color, material, notes). An "Add item" button.
+   Shoes, Jewelry, Bags, Hair, Other; a starting list, ids saved so later splits add new ones) and a search box
+   (name, brand, color, material, notes). An "Add item" button.
 2. **Add / edit item**: take or choose a photo of the item, and optionally of its tag; name, category, colors, brand,
    size, materials (fiber + percent, e.g. 60% cotton, 40% polyester), care symbols, notes. Save, or cancel (asks first
-   if something changed).
+   if something changed). Size is a dropdown suited to the category (XS–XXL, numeric, shoe sizes, One size) with a
+   "Custom…" choice for anything else (e.g. men's pants 32×30); stored as text either way.
 3. **Care symbol picker**: symbols grouped as Wash, Bleach, Dry, Iron, Professional care. Each shows its icon **and**
    its words ("Machine wash cold"); at most one choice per group where the standard allows only one.
 4. **Item detail**: big photo, tag photo, care symbols written out as instructions, materials, details. Edit, delete
@@ -52,7 +54,8 @@ background removal.
 2. **Data + care symbols**: entity, DAO, repository, `CareSymbol` table + icons, unit tests.
 3. **Screens**: closet grid, add/edit, picker, detail. Docs: `README.md`, `docs/USAGE.md`, `docs/STATUS.md`.
 
-## Questions for the owner
-1. Categories: is the list above right? (Ids are saved, so add rather than rename later.)
-2. Size: free text, or pick from a list (XS–XL, numbers)? Free text is the suggestion.
-3. OK to use the phone's camera app for now rather than an in-app camera?
+## Owner's answers (2026-12-03)
+1. Categories: a good start. Later ideas: split Bottoms (shorts, skirts, pants) and a seasonal tag for pieces only worn
+   in one season. So category ids are stable strings; subcategories and tags come later with a migration.
+2. Size: both. A dropdown by default plus custom entry, stored as text.
+3. Camera: the phone's camera app is fine for now.
