@@ -125,6 +125,22 @@ save-to-a-file and restore come right after Phase 2, before friends and family t
   `configure-pages`, `upload-pages-artifact`, `deploy-pages`): MIT License.
 - No cookies, analytics, JavaScript or third-party files. Black and white like the app until its design review.
 
+## 2026-12-04: How the tag text parser reads a tag (Phase 2, PR 2)
+- **A stream of words, not lines.** OCR breaks layouts: fibers wrap onto the next line, come before their percent,
+  or a row of percents comes before a row of fibers (tags printed in columns). Percents and fibers wait in two
+  queues and pair up in order. When more than one was waiting (columns), the pairing is a guess, so
+  `TagSuggestions.checkPercents` tells the sheet to ask the user to check (an addition to the plan). The pants tag
+  shows why: its text lists "3% 1%" before "spandex… other fibers", but the tag says 1% spandex, 3% other.
+- **Spandex, elastane and Lycra are saved as "spandex"** (owner's choice, changed from the plan's "elastane"): it's
+  the word US tags use. "Spandex/elastane" was considered and dropped as too long on screen.
+- **Translations count once**: the same fiber in the same part is kept once; care phrases in Spanish and French map
+  to the same symbols. Leftover phrases with only Spanish or French words aren't offered as notes.
+- **Part headings count only before a colon or a number** ("Lining: 100%…"), so "excluding trim and lining" in a
+  sentence doesn't start a lining.
+- **"Do not iron on label / studs / print"** is not "do not iron": it stays a note.
+- Quick checks while writing it: the Kotlin compiler and JUnit jars already in the Gradle cache, run from a scratch
+  folder (seconds, no Gradle build). The real check is still `testDebugUnitTest`.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the
