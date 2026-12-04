@@ -5,12 +5,12 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase2-parser` (Phase 2, PR 2 of 3). Plan: `docs/plans/phase2-tag-text.md`.
+- Branch: `feature/phase2-parser` (Phase 2, PR 2 of 3), PR #8 open, waiting for the owner's review. Plan: `docs/plans/phase2-tag-text.md`.
 - Done: Phase 2 PR 1 (#6) and the website (#7) are merged; site live at https://aldomar.github.io/WardrobeLibrary/.
 - Done on this branch: `model/TagTextParser` (+ `TagVocabulary`, `CarePhrases`) and `TagTextParserTest`
   (24 tests: the five real tags, OCR slips, parts, languages, care phrases). All pass when compiled outside Gradle;
   how it reads a tag is in `docs/DECISIONS.md` (2026-12-04, parser).
-- Half done: `testDebugUnitTest` (Gradle) not run yet; then commit and open the PR.
+- Half done: nothing. `testDebugUnitTest` passes (Gradle, 2026-12-04).
 - Next step after this PR: PR 3, Read tag (Tesseract, `TagReader`, button and sheet, docs). Tag photos for it are in
   `testdata-local/tag-photos/` (git-ignored, this PC only).
 - Handoff package: none.
@@ -39,7 +39,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 - `feature/phase1-screens`: Phase 1, PR 3 (#5), merged.
 - `feature/phase2-data`: Phase 2, PR 1 (#6), merged.
 - `feature/github-pages`: website (#7), merged.
-- `feature/phase2-parser`: Phase 2, PR 2, started (no PR yet).
+- `feature/phase2-parser`: Phase 2, PR 2 (#8), open.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.
