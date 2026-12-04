@@ -1,0 +1,2 @@
+# Shell scripts keep Unix line endings on every PC: Git Bash and Linux fail on Windows (CRLF) ones.
+*.sh text eol=lf
