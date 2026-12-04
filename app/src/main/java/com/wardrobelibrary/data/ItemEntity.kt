@@ -26,6 +26,8 @@ data class ItemEntity(
     @ColumnInfo(name = "notes") val notes: String,
     @ColumnInfo(name = "photo_file") val photoFile: String?,
     @ColumnInfo(name = "tag_photo_file") val tagPhotoFile: String?,
+    // Added in schema version 2 (MIGRATION_1_2): the other side of the tag.
+    @ColumnInfo(name = "tag_photo_back_file") val tagPhotoBackFile: String? = null,
     @ColumnInfo(name = "created_at") val createdAt: Long,
     @ColumnInfo(name = "updated_at") val updatedAt: Long,
 )

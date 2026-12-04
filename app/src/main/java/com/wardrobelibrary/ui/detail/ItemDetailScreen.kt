@@ -35,7 +35,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wardrobelibrary.R
 import com.wardrobelibrary.model.Item
 import com.wardrobelibrary.model.MaterialCheck
-import com.wardrobelibrary.model.formatPercent
 import com.wardrobelibrary.ui.care.CareSymbolList
 import com.wardrobelibrary.ui.common.AppIcon
 import com.wardrobelibrary.ui.common.ColorSwatch
@@ -140,10 +139,9 @@ private fun ItemDetails(item: Item, photoFile: (String) -> File, modifier: Modif
                 Text("No materials added.", style = MaterialTheme.typography.bodyLarge)
             } else {
                 item.materials.forEach { Text(it.display(), style = MaterialTheme.typography.bodyLarge) }
-                if (MaterialCheck.shouldWarn(item.materials)) {
-                    val total = formatPercent(MaterialCheck.totalPercent(item.materials) ?: 0.0)
+                MaterialCheck.warnings(item.materials).forEach {
                     Text(
-                        "Note: these add up to $total%, not 100%.",
+                        "Note: $it",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -159,14 +157,24 @@ private fun ItemDetails(item: Item, photoFile: (String) -> File, modifier: Modif
             }
         }
 
-        if (item.tagPhotoFile != null) {
+        if (item.tagPhotoFile != null || item.tagPhotoBackFile != null) {
             Section("Tag") {
-                ItemPhoto(
-                    file = photoFile(item.tagPhotoFile),
-                    contentDescription = "Photo of the tag of ${item.name}",
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 480.dp),
-                    contentScale = ContentScale.Fit,
-                )
+                item.tagPhotoFile?.let {
+                    ItemPhoto(
+                        file = photoFile(it),
+                        contentDescription = "Photo of the tag of ${item.name}",
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 480.dp),
+                        contentScale = ContentScale.Fit,
+                    )
+                }
+                item.tagPhotoBackFile?.let {
+                    ItemPhoto(
+                        file = photoFile(it),
+                        contentDescription = "Photo of the back of the tag of ${item.name}",
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 480.dp),
+                        contentScale = ContentScale.Fit,
+                    )
+                }
             }
         }
 

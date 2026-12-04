@@ -14,14 +14,26 @@ import com.wardrobelibrary.photo.PhotoStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-/** Which of the item's two photos a camera or picker result is for. */
-enum class PhotoTarget(val label: String) {
-    ITEM("item"),
-    TAG("tag");
+/**
+ * Which of the item's photos a camera or picker result is for. [what] names it on the buttons ("Take tag photo"),
+ * so TalkBack users can tell the buttons apart.
+ */
+enum class PhotoTarget(val what: String) {
+    ITEM("photo"),
+    TAG("tag photo"),
+    TAG_BACK("photo of the tag's back");
 
-    fun get(form: ItemForm): String? = if (this == ITEM) form.photoFile else form.tagPhotoFile
-    fun set(form: ItemForm, name: String?): ItemForm =
-        if (this == ITEM) form.copy(photoFile = name) else form.copy(tagPhotoFile = name)
+    fun get(form: ItemForm): String? = when (this) {
+        ITEM -> form.photoFile
+        TAG -> form.tagPhotoFile
+        TAG_BACK -> form.tagPhotoBackFile
+    }
+
+    fun set(form: ItemForm, name: String?): ItemForm = when (this) {
+        ITEM -> form.copy(photoFile = name)
+        TAG -> form.copy(tagPhotoFile = name)
+        TAG_BACK -> form.copy(tagPhotoBackFile = name)
+    }
 }
 
 /**
@@ -141,7 +153,7 @@ class EditItemViewModel(
         viewModelScope.launch {
             try {
                 repository.save(form.toItem(original))
-                val kept = setOf(form.photoFile, form.tagPhotoFile)
+                val kept = form.photoFiles()
                 imported.filter { it !in kept }.forEach { photos.delete(it) }
                 imported.clear()
                 saved = true

@@ -9,11 +9,13 @@ import androidx.room.TypeConverters
 /**
  * The app's database, stored only on the phone (cloud backup is off).
  *
- * Every schema version is exported to `app/schemas/` and committed. To change the schema: bump [version],
- * add a `Migration` with a test, and register it in [get]. Never use a destructive fallback: it would delete
- * the user's closet.
+ * Every schema version is exported to `app/schemas/` and committed. To change the schema: bump the version,
+ * add a `Migration` to `Migrations.kt` (and [ALL_MIGRATIONS]) with a test in `MigrationTest`. Never use a
+ * destructive fallback: it would delete the user's closet.
+ *
+ * Versions: 1 = Phase 1. 2 = back-of-tag photo.
  */
-@Database(entities = [ItemEntity::class], version = 1, exportSchema = true)
+@Database(entities = [ItemEntity::class], version = 2, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class WardrobeDatabase : RoomDatabase() {
     abstract fun itemDao(): ItemDao
@@ -27,6 +29,7 @@ abstract class WardrobeDatabase : RoomDatabase() {
         fun get(context: Context): WardrobeDatabase =
             instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(context.applicationContext, WardrobeDatabase::class.java, FILE_NAME)
+                    .addMigrations(*ALL_MIGRATIONS)
                     .build()
                     .also { instance = it }
             }

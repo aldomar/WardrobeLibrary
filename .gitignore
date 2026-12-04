@@ -25,3 +25,6 @@ local.properties
 ml/data/
 ml/runs/
 *.ipynb_checkpoints/
+
+# Owner's private test photos (real tags): kept on this PC only, never pushed
+testdata-local/

@@ -68,14 +68,27 @@ class ItemRepositoryTest {
     }
 
     @Test
+    fun removingTheBackTagPhotoDeletesItsFile() = runBlocking {
+        val front = folder.newFile("front.jpg")
+        val back = folder.newFile("back.jpg")
+        val id = repository.save(shirt.copy(tagPhotoFile = "front.jpg", tagPhotoBackFile = "back.jpg"))
+        assertEquals("back.jpg", repository.getItem(id)!!.tagPhotoBackFile)
+        repository.save(repository.getItem(id)!!.copy(tagPhotoBackFile = null))
+        assertTrue(front.exists())
+        assertFalse(back.exists())
+    }
+
+    @Test
     fun deleteRemovesItemAndPhotos() = runBlocking {
         val photo = folder.newFile("p.jpg")
         val tag = folder.newFile("t.jpg")
-        val id = repository.save(shirt.copy(photoFile = "p.jpg", tagPhotoFile = "t.jpg"))
+        val back = folder.newFile("b.jpg")
+        val id = repository.save(shirt.copy(photoFile = "p.jpg", tagPhotoFile = "t.jpg", tagPhotoBackFile = "b.jpg"))
         repository.delete(id)
         assertNull(repository.getItem(id))
         assertFalse(photo.exists())
         assertFalse(tag.exists())
+        assertFalse(back.exists())
     }
 
     @Test

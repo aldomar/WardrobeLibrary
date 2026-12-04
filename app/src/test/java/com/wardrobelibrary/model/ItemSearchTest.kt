@@ -53,4 +53,11 @@ class ItemSearchTest {
         assertEquals(listOf(boots), ItemSearch.filter(items, null, "leather"))
         assertEquals(emptyList<Item>(), ItemSearch.filter(items, Category.TOPS, "leather"))
     }
+
+    @Test
+    fun matchesMaterialParts() {
+        val coat = shirt.copy(materials = listOf(MaterialPart("wool", 100.0, "Shell"), MaterialPart("silk", 100.0, "Lining")))
+        assertTrue(ItemSearch.matches(coat, "lining"))
+        assertFalse(ItemSearch.matches(shirt, "lining"))
+    }
 }

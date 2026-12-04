@@ -36,11 +36,12 @@ class ItemDaoTest {
         colors = listOf("Blue", "White"),
         brand = "Acme",
         size = "M",
-        materials = listOf(MaterialPart("cotton", 60.0), MaterialPart("polyester", 40.0)),
+        materials = listOf(MaterialPart("cotton", 60.0, "Shell"), MaterialPart("polyester", 40.0, "Shell")),
         careCodes = listOf("wash_30", "bleach_no"),
         notes = "Notes",
         photoFile = "photo.jpg",
         tagPhotoFile = null,
+        tagPhotoBackFile = "back.jpg",
         createdAt = 1L,
         updatedAt = updatedAt,
     )
