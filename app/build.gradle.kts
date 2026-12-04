@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.wardrobelirary"
+    namespace = "com.wardrobelibrary"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.wardrobelirary"
+        applicationId = "com.wardrobelibrary"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
