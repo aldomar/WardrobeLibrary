@@ -5,7 +5,7 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase1-deps` (Phase 1, PR 1), PR open, waiting for the owner's review.
+- Branch: `feature/phase1-deps` (Phase 1, PR 1), PR #3 open, waiting for the owner's review.
 - Done: dependencies added (Room, KSP, Navigation, Coil, serialization), old versions updated, Kotlin 2.2.10 → 2.4.10,
   cloud backup off, Claude Code commands moved to `.claude/commands/`.
 - Half done: nothing.
@@ -20,7 +20,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 
 ## Open branches and PRs
 - `setup/project`: merged.
-- `feature/phase1-deps`: Phase 1, PR 1, in review.
+- `feature/phase1-deps`: Phase 1, PR 1 (#3), in review.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.
