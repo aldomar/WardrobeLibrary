@@ -5,14 +5,15 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase2b-backup`. Phase 2b PR #11 open, waiting for the owner's review.
-- Done: **Phase 2 (read the tag) is finished**: PRs #6, #8, #9, #10 merged (#10: Crop the tag, 2026-12-04). Clear
-  printed tags read well on the phone; stitched, woven and dotted tags still struggle (accepted for now).
-- Half done: **Phase 2b, backup and restore**: built; owner's phone test passed 2026-12-04 (saved to Downloads,
-  uninstalled, reinstalled to an empty closet, restored: everything back). Version is now 0.2 (build 2).
-- Next step: owner reviews and merges the Phase 2b PR #11 (plan `docs/plans/phase2b-backup.md`).
-- Handoff package: none.
-- Owner first: review the Phase 2b PR. Optional: run `tools/ocr-eval/eval.sh` on the PC (about 400 Tesseract readings,
+- Branch: `feature/phase3-care-symbols` (new, from `main`; only this STATUS commit so far). No PR yet.
+- Done: **Phase 2b (backup and restore) is finished**: PR #11 merged 2026-12-04. Settings screen with Save a backup,
+  Restore from a backup and the app's version (now 0.2, build 2; rule in DECISIONS). Phone test passed: uninstalled,
+  reinstalled, restored, everything back. Phase 2 (read the tag) finished before it (#6, #8, #9, #10).
+- Half done: nothing.
+- Next step: **Phase 3, read the care symbols** (`PLAN.md`), worked as handoff packages. First package (a):
+  dataset and license choice, in a Claude desktop chat. Its `BRIEF.md` is written with `/handoff` (see below).
+- Handoff package: none yet; package (a) is made next with `/handoff` (it updates this line).
+- Owner first: nothing needed. Optional: run `tools/ocr-eval/eval.sh` on the PC (about 400 Tesseract readings,
   takes a while) to check the kit end to end; then delete the old copy in `testdata-local/ocr-eval/`.
 - Later, for hard tags (stitched, woven, dotted): try the bigger "best" language files on the PC first with the kit,
   or PaddleOCR behind `TagReader`; Phase 3 reads the care symbols from the picture anyway.
@@ -35,7 +36,8 @@ _Rewritten at the end of every session (`/wrapup`)._
 - Phase 1 plan agreed: `docs/plans/phase1-catalog.md`. PR 1 (dependencies) and PR 2 (data + care symbols) merged.
 - Phase 1 (catalog) done: PR 3 (screens) merged.
 - Phase 2 (read the tag text) plan agreed 2026-12-04. PR 1 (data: parts, back-of-tag photo) merged. PR 2 (parser, #8) merged. PR 3 (Read tag, #9) merged. PR 4 (crop the tag photo, #10) merged. Phase 2 done: clear print reads well, stitched and dotted tags still struggle.
-- Website (GitHub Pages) live. Phase 2b (backup and restore) plan agreed 2026-12-04, built, being tested.
+- Website (GitHub Pages) live.
+- Phase 2b (backup and restore) done: plan agreed and PR #11 merged 2026-12-04. Phase 3 (care symbols) is next.
 
 ## Open branches and PRs
 - `setup/project`: merged.
@@ -47,7 +49,8 @@ _Rewritten at the end of every session (`/wrapup`)._
 - `feature/phase2-parser`: Phase 2, PR 2 (#8), merged.
 - `feature/phase2-read-tag`: Phase 2, PR 3 (#9), merged.
 - `feature/phase2-tag-crop`: Phase 2, PR 4 (#10), merged.
-- `feature/phase2b-backup`: Phase 2b (backup and restore, Settings, version 0.2), #11 open.
+- `feature/phase2b-backup`: Phase 2b (#11), merged.
+- `feature/phase3-care-symbols`: Phase 3, handoff (a) first; no code yet.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.

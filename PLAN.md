@@ -17,7 +17,7 @@ Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean 
       Care symbols drawn as vector icons with spoken labels.
 - [x] **2. Read the tag text**: on-device OCR of the tag photo, then pure-Kotlin parsing of fiber content
       ("60% cotton, 40% polyester") and care words ("machine wash cold") into suggested fields to confirm.
-- [ ] **2b. Backup and restore** (owner, 2026-12-04, after the closet was lost once): save the closet (database and
+- [x] **2b. Backup and restore** (owner, 2026-12-04, after the closet was lost once): save the closet (database and
       photos) to one file in a folder the user picks, and restore it, on the phone, no internet. Needed before
       friends and family test the app.
 - [ ] **3. Read the care symbols**: pick a free, openly licensed dataset; train a small detector in free Colab
