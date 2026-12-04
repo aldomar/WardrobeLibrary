@@ -16,6 +16,8 @@ import com.wardrobelibrary.ui.detail.ItemDetailScreen
 import com.wardrobelibrary.ui.detail.ItemDetailViewModel
 import com.wardrobelibrary.ui.edit.EditItemScreen
 import com.wardrobelibrary.ui.edit.EditItemViewModel
+import com.wardrobelibrary.ui.settings.SettingsScreen
+import com.wardrobelibrary.ui.settings.SettingsViewModel
 import kotlinx.serialization.Serializable
 
 // The app's screens. Type-safe routes: the arguments are checked by the compiler, not typed as strings.
@@ -28,6 +30,9 @@ data class ItemDetailRoute(val id: Long)
 /** [id] 0 = add a new item. */
 @Serializable
 data class EditItemRoute(val id: Long = 0L)
+
+@Serializable
+object SettingsRoute
 
 @Composable
 fun WardrobeNavHost(app: WardrobeApp) {
@@ -44,6 +49,13 @@ fun WardrobeNavHost(app: WardrobeApp) {
                     if (entry.lifecycle.currentState == Lifecycle.State.RESUMED) nav.navigate(ItemDetailRoute(id))
                 },
                 onAddItem = dropUnlessResumed { nav.navigate(EditItemRoute()) },
+                onOpenSettings = dropUnlessResumed { nav.navigate(SettingsRoute) },
+            )
+        }
+        composable<SettingsRoute> {
+            SettingsScreen(
+                viewModel = viewModel { SettingsViewModel(app.backup) },
+                onBack = dropUnlessResumed { nav.popBackStack() },
             )
         }
         composable<ItemDetailRoute> { entry ->

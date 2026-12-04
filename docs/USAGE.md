@@ -12,6 +12,7 @@ The app opens on **Closet**: a grid of photos of everything you've added, newest
   list (it shows how many items each category has); the chip then shows that category's name. Tap **All** to see
   everything again. The chosen chip has a check mark.
 - Tap a photo to see the item. Tap **Add item** to add a new one.
+- **Settings** (top right) has backup and restore, and the app's version.
 
 ## Adding or editing an item
 1. **Photo**: tap **Take photo** to use your phone's camera app, or **Choose photo** to pick one you already have.
@@ -79,6 +80,33 @@ and your notes.
 - **Edit** (pencil) opens the form again.
 - **Delete** (bin) asks first, then removes the item **and its photos** from your phone. This can't be undone.
 
+## Backing up your closet
+Your closet lives only in the app. To keep it safe, save a backup now and then, and always before you change
+phones or uninstall the app.
+
+**Save a backup**
+1. On **Closet**, tap **Settings**, then **Save a backup**.
+2. Android's "Save to" screen opens with a name like `wardrobe-backup-2026-12-04.zip`. Pick a folder, such as
+   **Downloads**, and tap **Save**.
+3. The app saves every item and photo into that one file, checks it, and says "Backup saved: 32 items, 85 photos".
+   Settings shows when you last saved one.
+
+Keep a copy somewhere other than the phone too (a computer, a USB stick): a backup on the phone doesn't help if the
+phone is lost. The file is a normal `.zip`, so it opens on a computer. It isn't locked with a password, so anyone
+with the file can see your closet. If you pick Google Drive in the "Save to" screen, the file goes to your Drive:
+that's your choice; the app itself still never goes online.
+
+**Restore a backup** (on a new phone, or after reinstalling the app)
+1. Copy the backup file onto the phone if it isn't there (for example into Downloads).
+2. Tap **Settings**, then **Restore from a backup**, and pick the file.
+3. The app checks the whole file first, then asks "Replace your closet?" with how many items each has.
+   **Restoring replaces every item in the app with the backup's.** It can't be undone: if the app already has
+   items you want to keep, save a backup of them first.
+4. Tap **Replace**. "Closet restored: 32 items".
+
+If the file can't be used (it isn't a backup, it's damaged, or it was made by a newer version of the app), the app
+says so and **nothing in your closet changes**.
+
 ## Accessibility
 - Works with TalkBack: photos are described ("Photo of Blue linen shirt"), and care symbols are read as words
   ("Machine wash cold, 30 °C").
@@ -86,5 +114,7 @@ and your notes.
 
 ## Your data
 - No account, no internet, no ads, no tracking. Nothing is sent anywhere. Reading the tag happens on your phone too.
-- Your closet is **not** copied to Google Drive backup. If you uninstall the app, your closet is deleted with it.
+- Your closet is **not** copied to Google Drive backup. If you uninstall the app, your closet is deleted with it,
+  unless you saved a backup (see "Backing up your closet").
+- The app's version is at the bottom of **Settings** ("Version 0.2 (build 2)"). Mention it when you report a problem.
 - When setting up a new phone, a direct phone-to-phone transfer can copy the app's data across.

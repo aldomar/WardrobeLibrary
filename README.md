@@ -20,10 +20,15 @@ Phase 2, reading the tag:
 - **Crop the tag**: after each tag photo, a box to drag (or two corners to tap) around the tag, and buttons to
   turn it upright. Only the tag is kept, so Read tag sees bigger letters and no fabric around them.
 
+Phase 2b, backup and restore:
+- **Settings** has **Save a backup**: the whole closet, items and photos, in one `.zip` file in a folder you pick
+  (Downloads, a card…), and **Restore from a backup**, which checks the file first and then replaces the closet.
+  On the phone, no internet. Settings also shows the app's version.
+
 How to use it: `docs/USAGE.md`, also on the website: https://aldomar.github.io/WardrobeLibrary/ (guide,
 privacy, and later the download). Built to work with TalkBack and large text.
 
-Next: backup and restore to a file (Phase 2b), then recognising care symbols in the tag photo (Phase 3).
+Next: recognising care symbols in the tag photo (Phase 3).
 See `PLAN.md` for the roadmap and `docs/STATUS.md` for where work stands.
 
 ## Built with

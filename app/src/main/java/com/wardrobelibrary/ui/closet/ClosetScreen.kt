@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,6 +61,7 @@ fun ClosetScreen(
     photoFile: (String) -> File,
     onOpenItem: (Long) -> Unit,
     onAddItem: () -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val allItems by viewModel.items.collectAsStateWithLifecycle()
     val category = viewModel.category
@@ -68,7 +72,19 @@ fun ClosetScreen(
     val counts = remember(allItems) { CategoryFilter.counts(allItems.orEmpty()) }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Closet") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("Closet") },
+                actions = {
+                    // Icon and word, so it's clear without guessing what the gear means.
+                    TextButton(onClick = onOpenSettings) {
+                        AppIcon(R.drawable.ic_settings, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Settings")
+                    }
+                },
+            )
+        },
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onAddItem,

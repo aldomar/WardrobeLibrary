@@ -16,8 +16,11 @@ android {
         applicationId = "com.wardrobelibrary"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        // Version rule (docs/DECISIONS.md, 2026-12-04): every PR that changes the app adds 1 to versionCode and sets
+        // versionName to "0.<versionCode>". "1.0" is kept for the first release to friends and family.
+        // Shown in Settings and written into backups.
+        versionCode = 2
+        versionName = "0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -141,4 +141,17 @@ private class FakeItemDao : ItemDao {
     override suspend fun deleteById(id: Long) {
         rows.value = rows.value.filterNot { it.id == id }
     }
+
+    override suspend fun getAll(): List<ItemEntity> = rows.value.sortedBy { it.id }
+
+    override suspend fun count(): Int = rows.value.size
+
+    override suspend fun insertAll(items: List<ItemEntity>) {
+        rows.value = rows.value + items
+        nextId = maxOf(nextId, (rows.value.maxOfOrNull { it.id } ?: 0L) + 1)
+    }
+
+    override suspend fun deleteAll() {
+        rows.value = emptyList()
+    }
 }
