@@ -11,7 +11,7 @@ Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean 
 - [x] **0. Setup**: the owner creates an empty Compose project in Android Studio **at the repo root** (so VS Code and Android
       Studio open the same folder), checks it runs on the phone, then opens the folder in VS Code with the
       "Kotlin by JetBrains" extension and Claude Code. Add a Gradle-aware `.gitignore`, push to GitHub, first PR with these docs.
-- [ ] **1. Catalog**: add an item (photo + tag photo), category (tops, bottoms, dresses, outerwear, shoes,
+- [x] **1. Catalog**: add an item (photo + tag photo), category (tops, bottoms, dresses, outerwear, shoes,
       jewelry, bags, hair accessories…), colors, materials, care symbols from a **manual picker**, notes.
       Grid and detail screens, search and filters. Room + photos in app-private storage.
       Care symbols drawn as vector icons with spoken labels.

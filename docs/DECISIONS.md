@@ -71,6 +71,36 @@ project commands. Moved so `/pickup`, `/wrapup` and `/handoff` work and are kept
   deleted photos, and refuses names that point outside that folder.
 - Database file `wardrobe.db`, schema version 1, exported to `app/schemas/`.
 
+## 2026-12-04: Build setup on the owner's PC
+- Gradle runs on Android Studio's Java (`D:\Android\Android Studio\jbr`). The Java bundled with the VS Code Kotlin
+  extension has no `jlink`, which Android builds need. In the VS Code terminal, set `JAVA_HOME` to it first.
+- AVG Antivirus's Web Shield re-signs HTTPS traffic with its own root certificate, which Java doesn't trust, so new
+  downloads from Google's and Maven's servers failed. Fixed on the PC, outside the repo (not in git).
+- The "sun.misc.Unsafe" warning when running instrumented tests comes from Google's protobuf inside the test runner
+  on Java 25. Harmless; nothing to fix here.
+
+## 2026-12-04: Screens (Phase 1, PR 3)
+- **Icons**: seven Material icons (back, add, search, close, delete, edit, check) copied as small vector files into
+  `app/src/main/res/drawable/ic_*.xml`. License: Apache License 2.0 (Google, Material Icons); noted in each file.
+  Chosen over the `material-icons` library to avoid a new dependency for seven icons.
+- **Care symbol picker** is a full-screen dialog over the edit form, not a separate navigation screen: the choices
+  live in the form's ViewModel, so nothing has to be passed back between screens. Changes apply as they're made.
+- **Photos**: imported (downscaled to 1600 px, turned upright from the camera's EXIF orientation, JPEG quality 85)
+  as soon as they're taken or chosen. Ones the user doesn't keep are deleted when the edit is saved or abandoned.
+  The camera app writes to `cache/camera/` through a FileProvider (`res/xml/file_paths.xml`), the only folder
+  another app can see. No CAMERA permission is declared, so none is asked for.
+- **Name is required**; everything else is optional. A materials row with a bad percent, or a percent without a
+  fiber, blocks saving with a message; a total other than 100% is only a note.
+- **Size dropdown**: the lists (letters, US numeric 0–20, US and EU shoe sizes, One size) live in `SizeOptions`.
+  Sizes are saved as text, so these lists can change without a migration.
+- **Colors**: 16 named colors with swatches (`ColorPalette`) plus any color typed in. Items save the name only.
+- **Category chips** (owner's choice after the first phone test): All, Tops, Bottoms, then "More ▾" with the
+  other categories and their item counts. Ten chips needed a sideways swipe that was easy to miss. The pinned
+  ones are fixed (`CategoryFilter.PINNED`), not "most used", so chips never move around.
+- **Search box state** is Compose state in the ViewModel, not a Flow, so typing never lags or moves the cursor.
+- **Text** is written in Kotlin, not `strings.xml`, like the category and care labels; it moves to string
+  resources if the app is ever translated.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the

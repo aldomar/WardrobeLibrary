@@ -1,6 +1,6 @@
 # Phase 1 plan: Catalog
 
-Status: **agreed 2026-12-03** (owner's answers below). Not built yet.
+Status: **agreed 2026-12-03** (owner's answers below). **Built** in PRs #3, #4 and the screens PR (2026-12-04).
 
 ## Goal
 Add clothes and accessories with a photo and a tag photo, record their care symbols (picked by hand), materials and
