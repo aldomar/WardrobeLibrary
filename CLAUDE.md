@@ -2,7 +2,9 @@
 
 Guidance for Claude Code in this repo. Keep this file short: it is loaded at the start of every session.
 
-**Starting a new conversation? Read `docs/STATUS.md` first** (current phase, open branches, what's next).
+**Sessions are short** (a new chat per PR or after a break). Start with `/pickup` and end with `/wrapup`
+(`.claude/commands/`); the routine and handoff packages for Claude desktop chats are in `docs/SESSIONS.md`.
+Read only what "Pick up here" in `docs/STATUS.md` points to; open other docs when the task needs them.
 Roadmap: `PLAN.md`. Why things are the way they are: `docs/DECISIONS.md`.
 
 ## Project
@@ -39,7 +41,8 @@ Don't grow this file with history or feature details. Instead:
 ## Layout (fill in as code arrives)
 - `app/`: the Android app (package `com.wardrobelibrary`)
 - `ml/`: model training notebooks and scripts (run in free Google Colab), dataset notes, exported model
-- `docs/`: status, decisions, plans, usage
+- `docs/`: status, decisions, plans (`plans/`), handoff packages (`handoff/`), session routine (`SESSIONS.md`)
+- `.claude/commands/`: `/pickup`, `/wrapup`, `/handoff <topic>`
 
 ## Tools: VS Code first, Android Studio for builds
 - **Day-to-day work happens in VS Code** with Claude Code, opened on the repo root. The Kotlin extension there is the free
