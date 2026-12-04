@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   The only folder another app may see: the phone's camera app writes a new photo here, the app imports it
+   (downscaled) into its private photos folder and deletes this copy. Item photos themselves are never shared.
+-->
+<paths>
+    <cache-path name="camera" path="camera/" />
+</paths>
