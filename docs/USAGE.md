@@ -1,7 +1,6 @@
 # Using Wardrobe Library
 
-A short guide to the app as it is today (Phase 1, the catalog, plus the start of Phase 2: material parts and the
-back of the tag). Everything you add stays on your phone.
+A short guide to the app as it is today. Everything you add stays on your phone.
 
 ## The closet
 The app opens on **Closet**: a grid of photos of everything you've added, newest changes first.
