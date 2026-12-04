@@ -5,13 +5,12 @@ Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase2b-backup` (new, from `main`; only this STATUS commit so far). No PR yet.
+- Branch: `feature/phase2b-backup` (from `main`). Plan agreed and committed; no code yet, no PR yet.
 - Done: **Phase 2 (read the tag) is finished**: PRs #6, #8, #9, #10 merged (#10: Crop the tag, 2026-12-04). Clear
   printed tags read well on the phone; stitched, woven and dotted tags still struggle (accepted for now).
 - Half done: nothing.
-- Next step: **Phase 2b, backup and restore** (`PLAN.md`): write `docs/plans/phase2b-backup.md` (one page: what's in
-  the backup file, how the user picks the folder, restore over an existing closet, keeping the database version
-  in step) and get it agreed before any code.
+- Next step: **build Phase 2b** from `docs/plans/phase2b-backup.md` (agreed 2026-12-04): Settings screen with the
+  app version (build 2, "0.2"), save a backup (.zip: items.json + photos), restore that replaces the closet. One PR.
 - Handoff package: none.
 - Owner first: nothing needed. Optional: run `tools/ocr-eval/eval.sh` on the PC (about 400 Tesseract readings,
   takes a while) to check the kit end to end; then delete the old copy in `testdata-local/ocr-eval/`.
@@ -46,7 +45,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 - `feature/phase2-parser`: Phase 2, PR 2 (#8), merged.
 - `feature/phase2-read-tag`: Phase 2, PR 3 (#9), merged.
 - `feature/phase2-tag-crop`: Phase 2, PR 4 (#10), merged.
-- `feature/phase2b-backup`: Phase 2b, plan not written yet.
+- `feature/phase2b-backup`: Phase 2b, plan agreed, building next.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.
