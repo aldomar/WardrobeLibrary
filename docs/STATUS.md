@@ -1,11 +1,11 @@
-# Status
+﻿# Status
 
 Read this first in a new conversation (`/pickup`). Keep it short: replace old status, don't add to it.
 Session routine: `docs/SESSIONS.md`.
 
 ## Pick up here
 _Rewritten at the end of every session (`/wrapup`)._
-- Branch: `feature/phase1-data` (Phase 1, PR 2), PR open, waiting for the owner's review.
+- Branch: `feature/phase1-data` (Phase 1, PR 2), PR #4 open, waiting for the owner's review.
 - Done: categories, 39 care symbols (codes locked by tests) and their Compose icons, materials parsing, search,
   Room entity/DAO/database (schema v1 exported), repository that also deletes photo files. 40 JVM unit tests pass.
 - Half done: nothing.
@@ -24,7 +24,7 @@ _Rewritten at the end of every session (`/wrapup`)._
 ## Open branches and PRs
 - `setup/project`: merged.
 - `feature/phase1-deps`: Phase 1, PR 1 (#3), merged.
-- `feature/phase1-data`: Phase 1, PR 2, in review.
+- `feature/phase1-data`: Phase 1, PR 2 (#4), in review.
 
 ## Owner's working preferences
 - Plans first, one phase at a time, each phase runnable on a real phone.
