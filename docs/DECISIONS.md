@@ -26,6 +26,12 @@ Phone camera app + Photo Picker (no permissions), Room with exported schema, car
 stable codes, Navigation Compose, Coil, `allowBackup` off. Sizes: a dropdown per category plus custom text, stored as text.
 Categories are a starting list with stable ids; subcategories (shorts/skirts/pants) and a seasonal tag may come later.
 
+## 2026-12-03: Short sessions + handoff packages
+One Claude Code chat per PR (or after a break) to keep context small. Every session starts with `/pickup` and ends with
+`/wrapup`, and "Pick up here" in `docs/STATUS.md` is the single place that says where work stopped. Work that needs a long
+conversation (Phase 3 model training, design reviews) moves to a Claude desktop chat through a package in `docs/handoff/`,
+like the design package used for the Mold Assessor app. Routine: `docs/SESSIONS.md`.
+
 ## Open questions
 - Care-symbol dataset: which one, and is its license (e.g. CC BY 4.0) compatible? Record attribution here.
 - Training framework: Ultralytics YOLO is AGPL-3.0 (fine for a public repo, but its terms apply to the

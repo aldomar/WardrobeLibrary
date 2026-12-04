@@ -20,6 +20,11 @@ Portfolio angle: on-device computer vision (a custom-trained model), OCR, clean 
 - [ ] **3. Read the care symbols**: pick a free, openly licensed dataset; train a small detector in free Colab
       (`ml/`); export to TFLite/LiteRT; run on the phone; suggestions with confidence, user confirms.
       Measure accuracy on a held-out set and write it up in `ml/README.md` (great portfolio material).
+      **Worked as handoff packages** (`docs/SESSIONS.md`): the owner is new to model training, so the explaining,
+      dataset choice, Colab steps and reading the results happen in a Claude desktop chat, step by step; VS Code sessions
+      only do the app side (LiteRT, the scan screen). Expected packages: (a) dataset + license choice, (b) training plan
+      and Colab notebook, (c) results review and model export, (d) app integration checklist. Notebooks live in `ml/`
+      and open in Colab straight from GitHub; datasets and training runs stay out of git.
 - [ ] **4. Outfits**: build an outfit from items and accessories, save, name, tag (work, weekend, event),
       "wore it today" log.
 - [ ] **5. Closet insights**: not worn in N days, most and least worn, laundry groups ("these can wash together cold").
